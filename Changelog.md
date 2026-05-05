@@ -1,0 +1,24 @@
+# Changelog
+
+For the full changelog see [docs/changelog.md](https://github.com/KaiUR/CatiaMenuWin32/blob/main/docs/changelog.md).
+
+## Latest Releases
+
+| Version | Highlights |
+|---------|-----------|
+| v1.3.6 | Auto-update closes app correctly, larger download buffer |
+| v1.3.5 | SHA verification fix after failed downloads |
+| v1.3.4 | Auto-update batch file path fix |
+| v1.3.3 | In-app help window, bounds-checking functions |
+| v1.3.2 | New machine tooltip fix, default settings |
+| v1.3.1 | Search gaps fix, case-insensitive filter |
+| v1.3.0 | Favourites, search, sort, hide, script details, notes |
+| v1.2.6 | Update Deps fix, GitHub Pages |
+| v1.2.5 | Disable main repo clears scripts on refresh |
+| v1.2.4 | Documentation, reset to defaults, single instance |
+| v1.2.3 | Certificate validation, SHA verification |
+| v1.2.2 | Sources dialog, scrollable tabs |
+| v1.2.1 | Update checker fix, version info |
+| v1.2.0 | Dark mode, tooltip, custom tab bar |
+| v1.1.0 | Always on Top, tray, theme, autorun, PAT support |
+| v1.0.0 | Initial release |
