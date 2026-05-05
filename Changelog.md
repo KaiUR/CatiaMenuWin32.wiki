@@ -6,6 +6,7 @@ For the full changelog see [docs/changelog.md](https://github.com/KaiUR/CatiaMen
 
 | Version | Highlights |
 |---------|-----------|
+| v1.3.7 | Report a Bug menu item, GitHub Wiki |
 | v1.3.6 | Auto-update closes app correctly, larger download buffer |
 | v1.3.5 | SHA verification fix after failed downloads |
 | v1.3.4 | Auto-update batch file path fix |

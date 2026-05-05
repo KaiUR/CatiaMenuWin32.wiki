@@ -22,6 +22,7 @@ Built for CATIA V5 engineers who want to run automation scripts without touching
 | [Security](Security) | Certificate validation and SHA verification |
 | [Developer Guide](Developer-Guide) | Building from source |
 | [Changelog](Changelog) | Release history |
+| [Report a Bug](https://github.com/KaiUR/CatiaMenuWin32/issues/new?template=bug_report.md) | Submit a bug report |
 
 ## Requirements
 
