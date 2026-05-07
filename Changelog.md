@@ -6,6 +6,7 @@ For the full changelog see [docs/changelog.md](https://github.com/KaiUR/CatiaMen
 
 | Version | Highlights |
 |---------|-----------|
+| v1.3.11 | LLVM/Clang toolchain, Authenticode code signing for releases |
 | v1.3.10 | Memory safety — fixed leak in local dir scan, all `wcscpy`/`wcscat` replaced |
 | v1.3.9 | Heap-allocated scripts per folder, favourites tab crash fix |
 | v1.3.8 | Wiki links in help menu |
