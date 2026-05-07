@@ -16,7 +16,7 @@ Open a **Developer Command Prompt for VS**, then:
 ```bash
 git clone https://github.com/KaiUR/CatiaMenuWin32
 cd CatiaMenuWin32
-cmake -S . -B build -G "Ninja" -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=clang
+cmake -S . -B build -G "Ninja" -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=clang-cl
 cmake --build build
 ```
 
@@ -26,7 +26,7 @@ The executable is output to `build/CatiaMenuWin32.exe`.
 
 1. Open `CMakeLists.txt` in Qt Creator
 2. Select a **Clang** kit configured with the MSVC toolchain
-3. Add `-DCMAKE_C_COMPILER=clang` to the CMake arguments
+3. Add `-DCMAKE_C_COMPILER=clang-cl` to the CMake arguments
 4. Build → Build All
 
 > **Tip:** Launch Qt Creator from a Developer Command Prompt for VS so that `rc.exe` and the Windows SDK are on the PATH.
@@ -41,10 +41,10 @@ The workflow (`.github/workflows/release.yml`) runs on `windows-latest` using:
 
 On a tagged release (`v*`) the workflow additionally:
 
-1. Builds with `-DCMAKE_C_COMPILER=clang -DVERSION_OVERRIDE=<version>`
-2. **Authenticode-signs** `CatiaMenuWin32.exe` via `skymatic/code-sign-action@v1`
-3. Commits the incremented `build_number.txt` back to `main`
-4. Creates the final versioned tag (e.g. `v1.3.11.42`) and GitHub Release
+1. Builds with `-DCMAKE_C_COMPILER=clang-cl -DVERSION_OVERRIDE=<version>`
+2. **Authenticode-signs** `CatiaMenuWin32.exe` via PowerShell + `signtool.exe` (x64)
+3. Commits the incremented `build_number.txt` back to `main` as a verified bot commit
+4. Creates a lightweight tag on the verified commit and publishes the GitHub Release
 
 ### Code signing secrets
 
