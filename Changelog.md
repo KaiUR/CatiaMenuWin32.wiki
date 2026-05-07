@@ -2,10 +2,11 @@
 
 For the full changelog see [docs/changelog.md](https://github.com/KaiUR/CatiaMenuWin32/blob/main/docs/changelog.md).
 
-## Latest Releases
+## Release Summary
 
 | Version | Highlights |
 |---------|-----------|
+| v1.3.9 | Heap-allocated scripts, favourites fixes |
 | v1.3.8 | Wiki links in help menu |
 | v1.3.7 | Report a Bug menu item, GitHub Wiki |
 | v1.3.6 | Auto-update closes app correctly, larger download buffer |
