@@ -2,28 +2,60 @@
 
 ## Prerequisites
 
-- **Qt Creator** with Desktop Qt 6.x MinGW 64-bit kit
-- **MinGW-w64 GCC 13+** (bundled with Qt)
-- **CMake 3.16+** (bundled with Qt)
-- **Ninja** build system (bundled with Qt)
+- **LLVM/Clang 17+** — C compiler (`clang.exe`)
+- **Visual Studio 2019+** (or Build Tools for Visual Studio) — provides Windows SDK, `rc.exe`, and `link.exe`
+- **CMake 3.16+**
+- **Ninja** build system
 - **Git**
+- **Qt Creator** (optional, as IDE)
 
 ## Building
+
+Open a **Developer Command Prompt for VS**, then:
 
 ```bash
 git clone https://github.com/KaiUR/CatiaMenuWin32
 cd CatiaMenuWin32
+cmake -S . -B build -G "Ninja" -DCMAKE_BUILD_TYPE=Release -DCMAKE_C_COMPILER=clang
+cmake --build build
 ```
 
-Open `CMakeLists.txt` in Qt Creator, select the **Desktop Qt MinGW 64-bit** kit and click Build.
+The executable is output to `build/CatiaMenuWin32.exe`.
 
-Or from the command line:
+### Qt Creator
 
-```bash
-mkdir build && cd build
-cmake -G "Ninja" -DCMAKE_BUILD_TYPE=Debug ..
-ninja
-```
+1. Open `CMakeLists.txt` in Qt Creator
+2. Select a **Clang** kit configured with the MSVC toolchain
+3. Add `-DCMAKE_C_COMPILER=clang` to the CMake arguments
+4. Build → Build All
+
+> **Tip:** Launch Qt Creator from a Developer Command Prompt for VS so that `rc.exe` and the Windows SDK are on the PATH.
+
+## CI/CD
+
+The workflow (`.github/workflows/release.yml`) runs on `windows-latest` using:
+
+- `ilammy/msvc-dev-cmd` — sets up the MSVC environment (Windows SDK, `rc.exe`, `link.exe`)
+- **LLVM/Clang** (pre-installed on `windows-latest`) as the C compiler
+- **Ninja** as the build backend
+
+On a tagged release (`v*`) the workflow additionally:
+
+1. Builds with `-DCMAKE_C_COMPILER=clang -DVERSION_OVERRIDE=<version>`
+2. **Authenticode-signs** `CatiaMenuWin32.exe` via `skymatic/code-sign-action@v1`
+3. Commits the incremented `build_number.txt` back to `main`
+4. Creates the final versioned tag (e.g. `v1.3.11.42`) and GitHub Release
+
+### Code signing secrets
+
+The following secrets must be set in **Settings → Secrets → Actions**:
+
+| Secret | Description |
+|--------|-------------|
+| `CERTIFICATE` | Base64-encoded PFX file |
+| `PASSWORD` | PFX password |
+| `CERTHASH` | SHA1 thumbprint of the certificate |
+| `CERTNAME` | Common name of the certificate |
 
 ## Project Structure
 
@@ -57,7 +89,7 @@ docs/        GitHub Pages documentation
 - Version is determined from the latest Git tag at CMake configure time
 - `build_number.txt` increments by 2 for local builds, 1 for CI builds
 - Local builds are always one build number ahead of the latest release
-- CI workflow: tag push → build → release → commit `build_number.txt` back to main
+- CI workflow: tag push → build → sign → release → commit `build_number.txt` back to main
 
 ## Releasing
 
@@ -65,7 +97,7 @@ docs/        GitHub Pages documentation
 2. Open a pull request to `main`
 3. Merge the PR
 4. Tag from `main`: `git tag v1.x.x && git push origin v1.x.x`
-5. GitHub Actions builds and creates the release automatically
+5. GitHub Actions builds, signs, and creates the release automatically
 
 ## Code Style
 
