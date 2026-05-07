@@ -71,7 +71,10 @@ docs/        GitHub Pages documentation
 
 - C11, Win32 API only — no external libraries
 - Unicode throughout — `WCHAR`, `L""` literals, `_snwprintf_s`
+- **Bounds-safe string ops** — always `wcsncpy`/`wcsncat` with explicit limits; never `wcscpy`/`wcscat`
+- **Safe formatted output** — always `_snwprintf_s` with `_TRUNCATE`; never raw `sprintf`/`swprintf`
 - All GDI painting double-buffered
 - All state in global `AppState g` struct
+- Heap memory for scripts — use `Folder_Alloc` / `Folder_Free` / `Folder_Push` helpers; always `free` on every exit path
 - Use `COL_BG()`, `COL_TEXT()` etc. — never hardcode RGB values
 - Cross-thread communication via `PostMessage` only

@@ -6,7 +6,12 @@ For the full changelog see [docs/changelog.md](https://github.com/KaiUR/CatiaMen
 
 | Version | Highlights |
 |---------|-----------|
+<<<<<<< Updated upstream
 | v1.3.9 | Heap-allocated scripts, favourites fixes |
+=======
+| v1.3.10 | Memory safety — fixed leak in local dir scan, all `wcscpy`/`wcscat` replaced |
+| v1.3.9 | Heap-allocated scripts per folder, favourites tab crash fix |
+>>>>>>> Stashed changes
 | v1.3.8 | Wiki links in help menu |
 | v1.3.7 | Report a Bug menu item, GitHub Wiki |
 | v1.3.6 | Auto-update closes app correctly, larger download buffer |
