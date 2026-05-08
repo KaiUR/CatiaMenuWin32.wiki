@@ -6,7 +6,14 @@ The app can load scripts from three types of sources simultaneously.
 
 ## Built-in Repository
 
-The `KaiUR/Pycatia_Scripts` repository is the primary source. Use the checkbox at the top of the Sources dialog to enable or disable it.
+The `KaiUR/Pycatia_Scripts` repository is the default primary source. If you want to use the app with your own scripts only — or as a general Python script launcher unrelated to CATIA — you can disable it:
+
+1. Open **☰ Menu → File → Sources...**
+2. Uncheck **Enable built-in repository (KaiUR/Pycatia_Scripts)** at the top of the dialog
+3. Click **OK**
+4. Click **↺ Refresh** — the built-in scripts are removed from all tabs immediately
+
+The cache is kept on disk. Re-check the box and refresh to restore the built-in scripts at any time.
 
 ## Additional GitHub Repositories
 
