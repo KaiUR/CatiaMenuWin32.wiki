@@ -25,7 +25,7 @@ On first launch the app will:
 
 ## Installing Dependencies
 
-Click the **↓ Deps** button in the toolbar to install all required Python packages automatically. This runs `pip install -r requirements.txt` for each configured source.
+Click the **↓ Deps** button in the toolbar to install and upgrade all required Python packages automatically. This runs `pip install --upgrade -r requirements.txt` for each configured source.
 
 ## Default Behaviour
 

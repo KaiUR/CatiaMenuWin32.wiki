@@ -6,6 +6,7 @@ For the full changelog see [docs/changelog.md](https://github.com/KaiUR/CatiaMen
 
 | Version | Highlights |
 |---------|-----------|
+| v1.3.13 | Update Dependencies now upgrades installed packages |
 | v1.3.12 | SxS fix, verified release tags, updated signing certificate |
 | v1.3.11 | LLVM/Clang toolchain, Authenticode code signing for releases |
 | v1.3.10 | Memory safety — fixed leak in local dir scan, all `wcscpy`/`wcscat` replaced |
