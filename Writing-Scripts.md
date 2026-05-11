@@ -57,6 +57,79 @@ Use `Snake_Case_Descriptive_Name.py`. The app converts underscores to spaces aut
 
 Add any pip packages your script requires to `setup/requirements.txt` in your repository. The app's **↧ Deps** button installs them automatically.
 
+## Persistent Data
+
+> **Never ask users to edit a script to change settings or parameters.** CatiaMenuWin32 verifies the SHA hash of every downloaded script against GitHub before running it. A script edited locally will fail the integrity check and the app will refuse to run it. All user-configurable data must be stored outside the script file.
+
+### Where to Save Data
+
+Store settings in a per-script folder under `%APPDATA%\pycatia_scripts\`:
+
+```
+%APPDATA%\pycatia_scripts\<Your_Script_Name>\user_settings.json
+```
+
+Use the script filename (without `.py`) as the folder name. This keeps each script's data isolated and easy to locate or clean up.
+
+### Implementation Pattern
+
+```python
+import os
+import json
+
+SETTINGS_DIR  = os.path.join(os.environ['APPDATA'], 'pycatia_scripts', 'Your_Script_Name')
+SETTINGS_FILE = os.path.join(SETTINGS_DIR, 'user_settings.json')
+
+# --- In your dialog __init__ ---
+hardcoded_defaults = {
+    "my_param":      "10.0",
+    "another_param": "5.0",
+}
+settings = hardcoded_defaults.copy()
+
+if os.path.exists(SETTINGS_FILE):
+    try:
+        with open(SETTINGS_FILE, 'r') as f:
+            settings.update(json.load(f))
+    except:
+        pass  # Fall back to hardcoded defaults on corrupt or missing file
+
+# Pre-fill dialog fields from settings ...
+
+# --- After user clicks OK ---
+if not os.path.exists(SETTINGS_DIR):
+    os.makedirs(SETTINGS_DIR)
+
+current_data = {
+    "my_param":      dlg.my_field.GetValue(),
+    "another_param": dlg.other_field.GetValue(),
+}
+with open(SETTINGS_FILE, 'w') as f:
+    json.dump(current_data, f, indent=4)
+```
+
+### Rules
+
+- Always define `hardcoded_defaults` in the script — these are the factory defaults used when no saved file exists
+- Wrap the file read in `try/except` and fall back to defaults if the file is corrupt or unreadable
+- Create the directory before writing: use `os.makedirs(SETTINGS_DIR)` after checking it does not exist
+- Save only on successful completion (when the user clicks OK), not on cancel or error
+
+### Provide a Clear Saved Button
+
+Any script that saves settings should include a **Clear Saved** button in its dialog. This lets users delete the settings file and return to factory defaults without touching any script files:
+
+```python
+def on_clear_saved(self, event):
+    if os.path.exists(SETTINGS_FILE):
+        os.remove(SETTINGS_FILE)
+        # Reset all dialog fields back to hardcoded_defaults values
+    else:
+        wx.MessageBox("No saved settings file found.", "Information", wx.OK | wx.ICON_INFORMATION)
+```
+
+See the [Involute Gear Generator](https://github.com/KaiUR/Pycatia_Scripts.wiki/Involute-Gear-Generator) and [Check Operation Parameters Against Limits](https://github.com/KaiUR/Pycatia_Scripts.wiki/Check-Operation-Parameters-Against-Limits) scripts for complete working examples.
+
 ## Contributing Scripts
 
 See [CONTRIBUTING.md](https://github.com/KaiUR/Pycatia_Scripts/blob/main/CONTRIBUTING.md) in the scripts repository for full contribution guidelines.
