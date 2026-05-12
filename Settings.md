@@ -44,6 +44,20 @@ To generate a token: GitHub → Settings → Developer Settings → Personal Acc
 | Start Minimized | Off | Start hidden in the tray |
 | Theme | System | Dark, Light, or follow Windows setting |
 
+## Quick Launch Bar
+
+| Setting | Default | Description |
+|---------|---------|-------------|
+| Enabled | Off | Show the floating Quick Launch Bar |
+| Horizontal | Off | Bar orientation: off = vertical, on = horizontal |
+| On Top with Target App | On | Rise to TOPMOST when the target app is in the foreground |
+| Target App | `CATIA V5` | Window-title substring to track; empty = always visible, no topmost |
+| X / Y | auto | Saved screen position of the bar |
+
+The bar is sourced from your ⭐ Favourites tab. Right-click the bar for its own context menu, or access all options via **☰ Menu → View → Quick Bar**.
+
+See the [User Guide — Quick Launch Bar](User-Guide#quick-launch-bar) for full behaviour details.
+
 ## Reset to Defaults
 
 The **Reset to Defaults** button at the bottom left resets all settings to their defaults. Script sources (extra repos and local folders) are not affected.

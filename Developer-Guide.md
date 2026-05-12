@@ -87,8 +87,8 @@ docs/        GitHub Pages documentation
 ## Versioning
 
 - Version is determined from the latest Git tag at CMake configure time
-- `build_number.txt` increments by 2 for local builds, 1 for CI builds
-- Local builds are always one build number ahead of the latest release
+- `build_number.txt` increments by 1 on every CMake configure (local and CI)
+- Local builds show a `(local)` suffix and skip the update check
 - CI workflow: tag push → build → sign → release → commit `build_number.txt` back to main
 
 ## Releasing

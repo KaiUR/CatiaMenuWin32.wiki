@@ -6,6 +6,8 @@ For the full changelog see [docs/changelog.md](https://github.com/KaiUR/CatiaMen
 
 | Version | Highlights |
 |---------|-----------|
+| v2.0.1 | Quick Bar hides when target app is not open; build number +1; pedantic warning fix |
+| v2.0.0 | Quick Launch Bar, universal target app tracking |
 | v1.3.14 | Tab bar scroll fix — last tab always reachable with unequal tab widths |
 | v1.3.13 | Update Dependencies now upgrades installed packages |
 | v1.3.12 | SxS fix, verified release tags, updated signing certificate |
