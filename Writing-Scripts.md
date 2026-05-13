@@ -55,7 +55,7 @@ Use `Snake_Case_Descriptive_Name.py`. The app converts underscores to spaces aut
 
 ## Dependencies
 
-Add any pip packages your script requires to `setup/requirements.txt` in your repository. The app's **↧ Deps** button installs them automatically.
+Add any pip packages your script requires to `setup/requirements.txt` in your repository. The app's **↓ Deps** button installs them automatically.
 
 ## Persistent Data
 
@@ -128,7 +128,7 @@ def on_clear_saved(self, event):
         wx.MessageBox("No saved settings file found.", "Information", wx.OK | wx.ICON_INFORMATION)
 ```
 
-See the [Involute Gear Generator](https://github.com/KaiUR/Pycatia_Scripts.wiki/Involute-Gear-Generator) and [Check Operation Parameters Against Limits](https://github.com/KaiUR/Pycatia_Scripts.wiki/Check-Operation-Parameters-Against-Limits) scripts for complete working examples.
+See the [Involute Gear Generator](https://github.com/KaiUR/Pycatia_Scripts/wiki/Involute-Gear-Generator) and [Check Operation Parameters Against Limits](https://github.com/KaiUR/Pycatia_Scripts/wiki/Check-Operation-Parameters-Against-Limits) scripts for complete working examples.
 
 ## Contributing Scripts
 

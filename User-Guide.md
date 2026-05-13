@@ -9,7 +9,7 @@
 | ☰ Menu | Access all app functions |
 | ↻ Refresh | Re-sync scripts from all sources |
 | ⚙ Settings | Open the settings dialog |
-| ↧ Deps | Install/update Python dependencies |
+| ↓ Deps | Install/update Python dependencies |
 
 The top-right of the toolbar shows the current version and an update notification if a newer version is available.
 

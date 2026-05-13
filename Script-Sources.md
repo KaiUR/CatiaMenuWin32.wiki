@@ -49,7 +49,7 @@ Removing an extra GitHub repository also deletes its cached scripts from disk. L
 
 ## Setup / Dependencies
 
-If a source has a `setup/requirements.txt` file, clicking **↧ Deps** will install and upgrade those packages via `pip install --upgrade`. The `setup/` folder never becomes a script tab.
+If a source has a `setup/requirements.txt` file, clicking **↓ Deps** will install and upgrade those packages via `pip install --upgrade`. The `setup/` folder never becomes a script tab.
 
 ## Rate Limits
 
