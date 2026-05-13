@@ -83,6 +83,7 @@ docs/        GitHub Pages documentation
 | `prefs.c` | Favourites, hidden scripts, notes, run counts |
 | `help.c` | In-app help window |
 | `updater.c` | Update checker and auto-update |
+| `quickbar.c` | Floating Quick Launch Bar |
 
 ## Versioning
 

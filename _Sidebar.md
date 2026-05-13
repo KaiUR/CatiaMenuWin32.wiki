@@ -20,6 +20,7 @@
 
 **Development**
 - [Developer Guide](Developer-Guide)
+- [File Reference](File-Reference)
 
 **Legal**
 - [Privacy Policy](Privacy-Policy)
