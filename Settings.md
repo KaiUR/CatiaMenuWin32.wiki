@@ -69,6 +69,7 @@ Tick **Use token** and paste the token into the field. To generate a token: GitH
 | Orientation | Vertical | Vertical (stacked column) or Horizontal (row) |
 | Stay on Top with Target App | On | Auto-elevate bar when the target app is in the foreground |
 | Target App | `CATIA V5` | Window-title substring to watch; empty = always visible, no topmost |
+| Target Exe | `` (empty) | Process executable name to match alongside Target App (e.g. `CNEXT.exe`); empty = any process |
 
 The bar is sourced from your ⭐ Favourites tab. Right-click the bar for its own context menu, or access all options via **☰ Menu → View → Quick Bar**.
 
