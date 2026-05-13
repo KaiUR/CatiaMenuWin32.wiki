@@ -6,6 +6,7 @@
 
 **Using the App**
 - [User Guide](User-Guide)
+- [FAQ](https://kaiur.github.io/CatiaMenuWin32/faq)
 - [Settings](Settings)
 - [Script Sources](Script-Sources)
 - [Script Management](Script-Management)

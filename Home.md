@@ -14,6 +14,7 @@ Built for CATIA V5 engineers who want to run automation scripts without touching
 |------|-------------|
 | [Installation](Installation) | How to install and set up the app |
 | [User Guide](User-Guide) | Using the app day to day |
+| [FAQ](https://kaiur.github.io/CatiaMenuWin32/faq) | Common questions about installation, sync, scripts, and configuration |
 | [Settings](Settings) | All settings explained |
 | [Script Sources](Script-Sources) | Adding extra repos and local folders |
 | [Script Management](Script-Management) | Favourites, search, sort, hide, notes |

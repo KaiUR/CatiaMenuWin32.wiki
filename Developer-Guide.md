@@ -2,7 +2,7 @@
 
 ## Prerequisites
 
-- **LLVM/Clang 17+** — C compiler (`clang.exe`)
+- **LLVM/Clang 17+** — C compiler (`clang-cl.exe`, the MSVC-compatible Clang driver)
 - **Visual Studio 2019+** (or Build Tools for Visual Studio) — provides Windows SDK, `rc.exe`, and `link.exe`
 - **CMake 3.16+**
 - **Ninja** build system
@@ -104,8 +104,22 @@ docs/        GitHub Pages documentation
 
 - C11, Win32 API only — no external libraries
 - Unicode throughout — `WCHAR`, `L""` literals, `_snwprintf_s`
-- **Bounds-safe string ops** — always `wcsncpy`/`wcsncat` with explicit limits; never `wcscpy`/`wcscat`
-- **Safe formatted output** — always `_snwprintf_s` with `_TRUNCATE`; never raw `sprintf`/`swprintf`
+- **Memory-safe functions only** — always use `_s` (C11 Annex K) or bounded variants; never use functions flagged by `clang-analyzer-security.insecureAPI`:
+
+  | Never use | Use instead | Notes |
+  |-----------|-------------|-------|
+  | `strcpy`, `wcscpy` | `strcpy_s`, `wcscpy_s` | always pass `_countof(dest)` |
+  | `strcat`, `wcscat` | `strcat_s`, `wcscat_s` | always pass `_countof(dest)` |
+  | `strncpy`, `wcsncpy` | `strncpy_s`, `wcsncpy_s` | `_s` variant guarantees NUL termination |
+  | `sprintf`, `swprintf` | `sprintf_s`, `swprintf_s` | pass `_countof(buf)` |
+  | `snprintf`, `_snwprintf` | `_snprintf_s`, `_snwprintf_s` | use `_TRUNCATE` as the count argument |
+  | `fprintf` | `fprintf_s` | |
+  | `vsprintf`, `vswprintf` | `vsprintf_s`, `vswprintf_s` | |
+  | `gets` | `fgets` | |
+  | `memcpy` | `memcpy_s` | pass `destSize` then `count` |
+  | `memmove` | `memmove_s` | pass `destSize` then `count` |
+  | `memset` (zeroing secrets) | `SecureZeroMemory` | prevents compiler from eliding the zero |
+
 - All GDI painting double-buffered
 - All state in global `AppState g` struct
 - Heap memory for scripts — use `Folder_Alloc` / `Folder_Free` / `Folder_Push` helpers; always `free` on every exit path
