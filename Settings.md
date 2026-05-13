@@ -1,16 +1,30 @@
 # Settings
 
-Open via **☰ Menu → File → Settings...** or the ⚙ toolbar button.
+Open via **☰ Menu → File → Settings...** or the **⚙** toolbar button.
 
-## Python Interpreter
+The Settings dialog has five tabs:
 
-Full path to `python.exe`. Click Browse to locate it. If left blank the app auto-detects Python from your PATH.
+---
 
-## Script Cache Folder
+## General tab
 
-Where downloaded scripts are stored locally. Defaults to `%APPDATA%\CatiaMenuWin32\scripts`.
+### Python Interpreter
 
-## Sync & Updates
+Full path to `python.exe`. Click **Browse...** to locate it. If left blank the app auto-detects Python from your PATH and common installation locations.
+
+### Script Cache Folder
+
+Where downloaded scripts are stored locally. Defaults to `%APPDATA%\CatiaMenuWin32\scripts`. Click **Browse...** to change it.
+
+### GitHub Token
+
+Optional Personal Access Token. Raises the GitHub API rate limit from 60 to 5000 requests/hour. Required for private repositories.
+
+Tick **Use token** and paste the token into the field. To generate a token: GitHub → Settings → Developer Settings → Personal Access Tokens → Fine-grained tokens. Give it read-only access to public repositories.
+
+---
+
+## Sync tab
 
 | Setting | Default | Description |
 |---------|---------|-------------|
@@ -20,44 +34,48 @@ Where downloaded scripts are stored locally. Defaults to `%APPDATA%\CatiaMenuWin
 | Auto-install updates | Off | Download and install new versions automatically |
 | Auto-refresh every N hours | 6 | Background sync interval (0 = disabled) |
 
-## Console Options
+---
+
+## Console tab
 
 | Setting | Default | Description |
 |---------|---------|-------------|
 | Show Python console | Off | Open a visible console when running scripts |
-| Keep console open | Off | Keep console open after script finishes |
+| Keep console open | On | Keep console open after script finishes (`cmd /k` mode) |
 | Keep Deps console open | Off | Keep dependency install window open until manually closed |
 
-## GitHub Token
+---
 
-Optional Personal Access Token. Raises the GitHub API rate limit from 60 to 5000 requests/hour. Required for private repositories.
-
-To generate a token: GitHub → Settings → Developer Settings → Personal Access Tokens → Fine-grained tokens. Give it read-only access to public repositories.
-
-## Window
+## Window tab
 
 | Setting | Default | Description |
 |---------|---------|-------------|
-| Always on Top | Off | Keep window above CATIA |
-| Minimize to Tray | On | Hide to system tray on minimize/close |
-| Start with Windows | On | Launch automatically at login |
-| Start Minimized | Off | Start hidden in the tray |
+| Always on Top | On | Keep main window above other applications |
+| Minimize to Tray | Off | Hide to system tray instead of taskbar when minimised |
+| Start with Windows | Off | Launch automatically at login via registry autorun |
+| Start Minimized | On | Start hidden in the tray |
 | Theme | System | Dark, Light, or follow Windows setting |
+| Sort Scripts | Default Order | Default, Alphabetical, By Date, or Most Used |
 
-## Quick Launch Bar
+> **Note:** Theme, Always on Top, Window behaviour, and Sort Scripts are also accessible via **☰ Menu → View** and **☰ Menu → Window** without opening Settings.
+
+---
+
+## Quick Bar tab
 
 | Setting | Default | Description |
 |---------|---------|-------------|
-| Enabled | Off | Show the floating Quick Launch Bar |
-| Horizontal | Off | Bar orientation: off = vertical, on = horizontal |
-| On Top with Target App | On | Rise to TOPMOST when the target app is in the foreground |
-| Target App | `CATIA V5` | Window-title substring to track; empty = always visible, no topmost |
-| X / Y | auto | Saved screen position of the bar |
+| Enable Quick Launch Bar | Off | Show the floating icon toolbar |
+| Orientation | Vertical | Vertical (stacked column) or Horizontal (row) |
+| Stay on Top with Target App | On | Auto-elevate bar when the target app is in the foreground |
+| Target App | `CATIA V5` | Window-title substring to watch; empty = always visible, no topmost |
 
 The bar is sourced from your ⭐ Favourites tab. Right-click the bar for its own context menu, or access all options via **☰ Menu → View → Quick Bar**.
 
-See the [User Guide — Quick Launch Bar](User-Guide#quick-launch-bar) for full behaviour details.
+See [User Guide — Quick Launch Bar](User-Guide#quick-launch-bar) for full behaviour details.
+
+---
 
 ## Reset to Defaults
 
-The **Reset to Defaults** button at the bottom left resets all settings to their defaults. Script sources (extra repos and local folders) are not affected.
+The **Reset to Defaults** button resets all settings to their factory defaults. Script sources (extra repos and local folders) are not affected.
