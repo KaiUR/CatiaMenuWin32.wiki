@@ -44,7 +44,7 @@ On a tagged release (`v*`) the workflow additionally:
 1. Builds with `-DCMAKE_C_COMPILER=clang-cl -DVERSION_OVERRIDE=<version>`
 2. **Authenticode-signs** `CatiaMenuWin32.exe` via PowerShell + `signtool.exe` (x64)
 3. Commits the incremented `build_number.txt` back to `main` as a verified bot commit
-4. Creates a lightweight tag on the verified commit and publishes the GitHub Release
+4. Imports the GPG key, deletes the base tag, creates a **GPG-signed** tag with the full build number (e.g. `v1.2.0.31`), and publishes the GitHub Release
 
 ### Code signing secrets
 
@@ -56,6 +56,17 @@ The following secrets must be set in **Settings → Secrets → Actions**:
 | `PASSWORD` | PFX password |
 | `CERTHASH` | SHA1 thumbprint of the certificate |
 | `CERTNAME` | Common name of the certificate |
+
+### GPG signing secrets
+
+The following secrets are used by `crazy-max/ghaction-import-gpg@v6` to sign release tags:
+
+| Secret | Description |
+|--------|-------------|
+| `GPG_PRIVATE_KEY` | ASCII-armored GPG private key. Export with: `gpg --armor --export-secret-keys KEY_ID` |
+| `GPG_PASSPHRASE` | Passphrase protecting the GPG private key |
+
+The imported key is configured as the git signing key; every release tag is created with `git tag -s`, producing a verified tag on GitHub. The committer identity baked into the key must match `KaiUR` / `kairathjen@yahoo.com` as set in the workflow.
 
 ## Project Structure
 
