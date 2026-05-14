@@ -102,7 +102,7 @@ The default target is **CATIA V5**. To change it:
 
 1. Right-click the bar → **Set Target App…**
 2. Enter any substring that appears in the target window title (e.g. `SolidWorks`, `Fusion 360`)
-3. Optionally enter the **Target Exe** — the process executable filename (e.g. `CNEXT.exe`) — to prevent the bar from responding to other windows whose titles share the same substring
+3. Optionally enter the **Target Exe** — the process executable filename (e.g. `CNEXT.exe`) — to prevent the bar from responding to other windows whose titles share the same substring. Click **Browse…** to select the executable with a file picker instead of typing the name manually
 4. Click **OK**
 
 Clear both fields and click **OK** to disable target tracking — the bar will remain always visible with no topmost behaviour.

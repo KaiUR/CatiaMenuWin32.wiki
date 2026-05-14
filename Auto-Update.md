@@ -20,6 +20,15 @@ If **Auto-install updates** is enabled in Settings:
 
 If **Auto-install updates** is disabled, the dialog always opens the releases page.
 
+## Check for Updates (manual)
+
+Go to **☰ Menu → Help → Check for Updates…** to trigger an immediate update check in the background without waiting for the next startup.
+
+- If no newer version is found, the status bar shows "App is up to date (vX.Y.Z)"
+- If a newer version is found:
+  - With **Auto-install updates** enabled: the automatic download-and-replace flow starts (same as the startup auto-update)
+  - With **Auto-install updates** disabled: the standard prompt appears offering to open the releases page
+
 ## Manual Update
 
 Go to the [releases page](https://github.com/KaiUR/CatiaMenuWin32/releases/latest), download the latest `CatiaMenuWin32.exe`, and replace your existing one.

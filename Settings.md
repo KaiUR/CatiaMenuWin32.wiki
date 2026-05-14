@@ -31,7 +31,7 @@ Tick **Use token** and paste the token into the field. To generate a token: GitH
 | Sync on startup | On | Download latest scripts when the app starts |
 | Always download latest before running | Off | Always fetch newest script before execution |
 | Check for updates on startup | On | Notify when a newer app version is available |
-| Auto-install updates | Off | Download and install new versions automatically |
+| Auto-install updates | Off | Download and install new versions automatically; also applies when using **Help → Check for Updates…** manually |
 | Auto-refresh every N hours | 6 | Background sync interval (0 = disabled) |
 
 ---
@@ -51,7 +51,7 @@ Tick **Use token** and paste the token into the field. To generate a token: GitH
 | Setting | Default | Description |
 |---------|---------|-------------|
 | Always on Top | On | Keep main window above other applications |
-| Minimize to Tray | Off | Hide to system tray instead of taskbar when minimised |
+| Minimize to Tray | On | Hide to system tray instead of taskbar when minimised |
 | Start with Windows | Off | Launch automatically at login via registry autorun |
 | Start Minimized | On | Start hidden in the tray |
 | Theme | System | Dark, Light, or follow Windows setting |
@@ -69,7 +69,7 @@ Tick **Use token** and paste the token into the field. To generate a token: GitH
 | Orientation | Vertical | Vertical (stacked column) or Horizontal (row) |
 | Stay on Top with Target App | On | Auto-elevate bar when the target app is in the foreground |
 | Target App | `CATIA V5` | Window-title substring to watch; empty = always visible, no topmost |
-| Target Exe | `` (empty) | Process executable name to match alongside Target App (e.g. `CNEXT.exe`); empty = any process |
+| Target Exe | `` (empty) | Process executable name to match alongside Target App (e.g. `CNEXT.exe`); click **Browse…** to pick via file dialog; empty = any process |
 
 The bar is sourced from your ⭐ Favourites tab. Right-click the bar for its own context menu, or access all options via **☰ Menu → View → Quick Bar**.
 

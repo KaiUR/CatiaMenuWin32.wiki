@@ -6,6 +6,7 @@ For the full changelog see [docs/changelog.md](https://github.com/KaiUR/CatiaMen
 
 | Version | Highlights |
 |---------|-----------|
+| v2.0.5 | Minimize to Tray on by default; auto-update flow honoured on manual check; Browse button for Quick Bar target exe |
 | v2.0.4 | Quick Bar process executable filter — prevents false positives from other windows with matching title substrings |
 | v2.0.3 | Check for Updates menu item; active tab restores by name after sync; C11 security fixes (fprintf_s, memcpy_s, fopen_s); memory leak fix; help content reformatted |
 | v2.0.2 | Tabbed Settings dialog (5 tabs: General / Sync / Console / Window / Quick Bar); Quick Bar help topic; settings apply immediately on OK |
