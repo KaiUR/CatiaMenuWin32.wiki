@@ -102,9 +102,10 @@ The default target is **CATIA V5**. To change it:
 
 1. Right-click the bar → **Set Target App…**
 2. Enter any substring that appears in the target window title (e.g. `SolidWorks`, `Fusion 360`)
-3. Click **OK**
+3. Optionally enter the **Target Exe** — the process executable filename (e.g. `CNEXT.exe`) — to prevent the bar from responding to other windows whose titles share the same substring
+4. Click **OK**
 
-Clear the field and click **OK** to disable target tracking — the bar will remain always visible with no topmost behaviour.
+Clear both fields and click **OK** to disable target tracking — the bar will remain always visible with no topmost behaviour.
 
 ### Right-click menu
 
@@ -113,7 +114,7 @@ Clear the field and click **OK** to disable target tracking — the bar will rem
 | Enable Quick Bar | Toggle the bar on or off |
 | Horizontal / Vertical | Switch orientation |
 | On Top with Target App | Toggle topmost-with-target (greyed when no target set) |
-| Set Target App… | Set the window-title substring to track |
+| Set Target App… | Set the window-title substring and optional process executable to track |
 | Reset Position | Move bar back to default position |
 
 ---
