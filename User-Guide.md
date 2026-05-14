@@ -21,6 +21,8 @@ The filter bar below the toolbar filters scripts in the current tab in real time
 
 Each tab corresponds to a script folder from the repository. Click a tab to switch categories. When more tabs exist than fit the window, ◄ ► arrows appear. Use the mouse wheel over the tab bar to scroll.
 
+Tabs with no visible scripts are hidden automatically. If every script in a tab is hidden, the tab disappears from the bar and the app switches to the next available tab. The tab reappears as soon as any script in it is unhidden.
+
 ### Script Buttons
 
 - **Left-click** the button to run the script

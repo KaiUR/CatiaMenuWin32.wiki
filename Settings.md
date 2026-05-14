@@ -18,7 +18,7 @@ Where downloaded scripts are stored locally. Defaults to `%APPDATA%\CatiaMenuWin
 
 ### GitHub Token
 
-Optional Personal Access Token. Raises the GitHub API rate limit from 60 to 5000 requests/hour. Required for private repositories.
+Optional Personal Access Token. Increases the GitHub API rate limit from 60 to 5,000 requests/hour and is required for private repositories.
 
 Tick **Use token** and paste the token into the field. To generate a token: GitHub → Settings → Developer Settings → Personal Access Tokens → Fine-grained tokens. Give it read-only access to public repositories.
 
@@ -69,7 +69,7 @@ Tick **Use token** and paste the token into the field. To generate a token: GitH
 | Orientation | Vertical | Vertical (stacked column) or Horizontal (row) |
 | Stay on Top with Target App | On | Auto-elevate bar when the target app is in the foreground |
 | Target App | `CATIA V5` | Window-title substring to watch; empty = always visible, no topmost |
-| Target Exe | `` (empty) | Process executable name to match alongside Target App (e.g. `CNEXT.exe`); click **Browse…** to pick via file dialog; empty = any process |
+| Target Exe | `CNEXT.exe` | Process executable name to match alongside Target App; click **Browse…** to pick via file dialog; empty = any process |
 
 The bar is sourced from your ⭐ Favourites tab. Right-click the bar for its own context menu, or access all options via **☰ Menu → View → Quick Bar**.
 
