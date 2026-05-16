@@ -111,6 +111,55 @@ docs/        GitHub Pages documentation
 4. Tag from `main`: `git tag v1.x.x && git push origin v1.x.x`
 5. GitHub Actions builds, signs, and creates the release automatically
 
+## Thread Safety
+
+The app has two background threads (sync and updater) plus the UI thread. Three patterns govern cross-thread communication:
+
+### Posting to the UI thread
+
+Never call Win32 UI functions from a background thread. Use `PostMessage` to marshal work back to the UI thread:
+
+```c
+PostStatus(L"Sync done.");                              // status bar update
+PostMessage(g.hwnd, WM_SYNC_DONE, (WPARAM)result, 0);  // sync finished
+PostMessage(g.hwnd, WM_SCRIPT_STARTED, 0, 0);           // enables Stop button
+PostMessage(g.hwnd, WM_SCRIPT_STOPPED, 0, 0);           // disables Stop button
+```
+
+`WM_STATUS_SET` frees the heap buffer after displaying it. All other custom messages use simple `wParam`/`lParam` values.
+
+### Protecting shared state (`cs_folders`)
+
+`g.folders[]` and `g.folder_count` are written by the sync thread and read by the UI thread. Every access must be guarded:
+
+```c
+EnterCriticalSection(&g.cs_folders);
+// read or write g.folders[] here
+LeaveCriticalSection(&g.cs_folders);
+```
+
+### Atomic handle ownership (`run_process`)
+
+The running-script process handle is shared between `Runner_Thread` (writer) and `Runner_Stop` / `MainWndProc` (readers). `InterlockedExchangePointer` guarantees exactly one caller owns the handle:
+
+```c
+// Runner_Thread — store a duplicate after CreateProcess:
+DuplicateHandle(..., pi.hProcess, ..., &dup, ...);
+InterlockedExchangePointer((void **)&g.run_process, dup);
+
+// Runner_Stop — atomically claim it:
+HANDLE h = (HANDLE)InterlockedExchangePointer((void **)&g.run_process, NULL);
+if (h) { TerminateProcess(h, 1); CloseHandle(h); }
+
+// Runner_Thread cleanup — take back if Stop hasn't claimed it:
+HANDLE old = (HANDLE)InterlockedExchangePointer((void **)&g.run_process, NULL);
+if (old) CloseHandle(old);  // normal completion path
+```
+
+This pattern prevents double-close and double-terminate regardless of which side wins the race.
+
+---
+
 ## Code Style
 
 - C11, Win32 API only — no external libraries

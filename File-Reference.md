@@ -28,7 +28,7 @@ Central header included by every `.c` file. Contains:
 Entry point and main window procedure.
 
 - `wWinMain` — app startup: loads settings, creates window, starts sync and update threads, runs message loop
-- `MainWndProc` — handles `WM_PAINT`, `WM_SIZE`, `WM_COMMAND`, `WM_DRAWITEM`, `WM_SETTINGCHANGE`, `WM_TRAYICON`, `WM_SYNC_DONE`, `WM_UPDATE_AVAIL`, `WM_CLOSE`, `WM_DESTROY`
+- `MainWndProc` — handles `WM_PAINT`, `WM_SIZE`, `WM_COMMAND`, `WM_DRAWITEM`, `WM_SETTINGCHANGE`, `WM_TRAYICON`, `WM_SYNC_DONE`, `WM_UPDATE_AVAIL`, `WM_SCRIPT_STARTED`, `WM_SCRIPT_STOPPED`, `WM_CLOSE`, `WM_DESTROY`
 - `Handle_Command` — routes all `WM_COMMAND` messages to appropriate actions
 - `Handle_SyncDone` — called on main thread when sync completes; rebuilds tabs
 - `App_InitGDI` / `App_FreeGDI` / `App_RebuildGDI` — create/destroy/recreate all GDI resources
@@ -45,7 +45,7 @@ All `#define` IDs for menus, dialogs, and controls. Grouped by:
 ### `window.c`
 Window creation, tab bar, tray icon, and popup menu.
 
-- `Window_Create` — registers all window classes, creates main window and all child controls
+- `Window_Create` — registers all window classes, creates main window and all child controls including the ■ Stop button (`IDC_BTN_STOP = 508`, initially `WS_DISABLED`)
 - `Window_OnSize` — repositions tab bar, scroll panel, and status bar on resize
 - `Window_ApplyDarkMode` — calls `DwmSetWindowAttribute` for title bar dark mode
 - `Window_ApplyAlwaysOnTop` — calls `SetWindowPos` with `HWND_TOPMOST`/`HWND_NOTOPMOST`
@@ -69,7 +69,7 @@ Tab switching and script button management.
 All GDI rendering. Every function uses double-buffering (memory DC + `BitBlt`).
 
 - `Paint_MainWindow` — draws toolbar background, title, version, syncing indicator, update badge
-- `Paint_ToolbarButton` — owner-draw for `BS_OWNERDRAW` toolbar buttons (Menu, Refresh, Settings, Deps)
+- `Paint_ToolbarButton` — owner-draw for `BS_OWNERDRAW` toolbar buttons (Menu, Refresh, Settings, Deps, Stop); handles `ODS_DISABLED` state (greyed) and applies red accent colours (`COL_STOP_ACTIVE`, `COL_STOP_HOT`) when the Stop button is active
 - `Paint_ScriptButton` — draws a script button with accent bar, arrow, label, purpose text, and `i` info badge
 - `Paint_Tooltip` — draws the script info tooltip popup
 - `Tip_ComputeHeight` — measures tooltip height using `DT_CALCRECT` with correct font
@@ -104,7 +104,10 @@ GitHub sync thread and local directory scanning.
 Script execution and dependency management.
 
 - `Runner_Run` — verifies SHA, finds Python, launches script in a thread
-- `Runner_Thread` — creates process for `python script.py` (with optional `cmd /k` wrapper)
+- `Runner_Thread` — creates process for `python script.py` (with optional `cmd /k` wrapper); duplicates the process handle into `g.run_process` via `InterlockedExchangePointer`, posts `WM_SCRIPT_STARTED`, waits up to 30 min, then atomically clears `g.run_process` and posts `WM_SCRIPT_STOPPED`
+- `Runner_Stop` — atomically claims `g.run_process` via `InterlockedExchangePointer(NULL)`, calls `TerminateProcess`, closes the handle, and posts `WM_SCRIPT_STOPPED`
+- `Runner_RunWithArgs` — shows the Run with Arguments dialog then calls `Runner_Run`; the script path is sanitised via `EscapeForCmd` before being passed to `cmd.exe /k`
+- `EscapeForCmd` — escapes `^`, `"`, and `%` characters to prevent shell injection in `cmd.exe /k` invocations
 - `Runner_FindPython` — searches PATH, `cfg.python_exe`, and common install locations
 - `Runner_UpdateDeps` — upgrades pip then runs `pip install --upgrade -r requirements.txt` for each source sequentially
 - `RunPipInstall` — runs one pip install command and waits for it to complete
@@ -232,6 +235,9 @@ typedef struct {
     HFONT  font_bold;      /* Segoe UI 13px semibold */
     HFONT  font_small;     /* Segoe UI 11px normal */
     HBRUSH br_bg, br_toolbar, br_btn, br_btn_hot, br_accent, br_status;
+
+    CRITICAL_SECTION cs_folders; /* guards g.folders[] and g.folder_count */
+    volatile HANDLE run_process; /* NULL when idle; set/cleared atomically via InterlockedExchangePointer */
 
     bool   syncing;
     int    hot_btn;        /* currently hovered script button ID */
@@ -367,6 +373,8 @@ typedef struct {
 | `WM_TRAYICON` | `WM_USER+10` | System → Main | Tray icon mouse event |
 | `WM_UPDATE_AVAIL` | `WM_USER+11` | Thread → Main | Newer version found |
 | `WM_AUTO_REFRESH` | `WM_USER+12` | Timer → Main | Auto-refresh interval elapsed |
+| `WM_SCRIPT_STARTED` | `WM_USER+13` | Thread → Main | A background script started; enables the ■ Stop button |
+| `WM_SCRIPT_STOPPED` | `WM_USER+14` | Thread → Main | A background script exited or was terminated; disables the ■ Stop button |
 
 ---
 

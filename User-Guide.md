@@ -10,6 +10,7 @@
 | ↻ Refresh | Re-sync scripts from all sources |
 | ⚙ Settings | Open the settings dialog |
 | ↓ Deps | Install/update Python dependencies |
+| ■ Stop | Stop the currently running background script (disabled when idle) |
 
 The top-right of the toolbar shows the current version and an update notification if a newer version is available.
 
@@ -52,6 +53,10 @@ Configurable in Settings:
 ### Run with Arguments
 
 Right-click any script → **Run with Arguments...** to pass custom command line arguments.
+
+### Stopping a Running Script
+
+Click the **■ Stop** button in the toolbar to terminate a script that is currently running in the background. The button is enabled only while a script is running and returns to the disabled (greyed) state once the script exits or is stopped. Use this if a script hangs or runs longer than expected.
 
 ## Keyboard Shortcuts
 

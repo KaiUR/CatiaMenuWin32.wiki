@@ -6,6 +6,8 @@ For the full changelog see [docs/changelog.md](https://github.com/KaiUR/CatiaMen
 
 | Version | Highlights |
 |---------|-----------|
+| v2.1.0 | Stop Script button (■ Stop) terminates running background scripts; `CRITICAL_SECTION` race condition fix on sync; shell injection fix in `Runner_RunWithArgs`; HTTP timeouts; batch file UTF-16LE encoding fix; full `wcsncpy_s` migration; GDI/mutex leak fixes |
+| v2.0.8 | Default for Start with Windows, Quick Bar, and Auto-install updates all changed to On |
 | v2.0.7 | `resource.h` include guard fixed; duplicate control ID 502 resolved; `wcsncat_s` safety fixes; dead variable removed; CI workflow fixed (PR builds no longer compile `main`) |
 | v2.0.6 | Hidden-tab suppression; redesigned About dialog (icon, version, GitHub Pages button); GitHub Pages link in Help menu; tab-switch white flash fixed; sync visual fixes; CNEXT.exe as default target exe |
 | v2.0.5 | Minimize to Tray on by default; auto-update flow honoured on manual check; Browse button for Quick Bar target exe |
