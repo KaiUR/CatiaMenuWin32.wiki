@@ -2,7 +2,7 @@
 
 Open via **☰ Menu → File → Sources...**
 
-![Script Sources Dialog](https://raw.githubusercontent.com/KaiUR/CatiaMenuWin32/main/docs/images/Scripr_Sources_Dialog_V2.1.0.128.PNG)
+![Script Sources Dialog](https://raw.githubusercontent.com/KaiUR/CatiaMenuWin32/main/docs/images/Script_Sources_Dialog_V2.1.0.128.PNG)
 
 The app can load scripts from three types of sources simultaneously.
 
