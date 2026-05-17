@@ -4,6 +4,28 @@
 
 ![Main App Dark Mode](https://raw.githubusercontent.com/KaiUR/CatiaMenuWin32/main/docs/images/Main_App_DarkMode_V2.1.0.128.PNG)
 
+```
+┌──────────────────────────────────────────────────────────────────┐
+│  CATIA Macro Menu                                     –  □  ×    │
+├──────────────────────────────────────────────────────────────────┤
+│  ☰ Menu   ↺ Refresh   ⚙ Settings   ↓ Deps   ■ Stop   v2.1.0.128 │
+├──────────────────────────────────────────────────────────────────┤
+│  Filter scripts...                                               │
+├──────────────────────────────────────────────────────────────────┤
+│ ◄  ★ Favourites  │  Any Document Scripts  │  Part Doc Scripts  ► │
+├──────────────────────────────────────────────────────────────────┤
+│  ▶  Rename Hybrid Shapes                                    [i]  │
+│     Renames multiple hybrid shapes in one go.                    │
+│  ▶  Batch Isolate Geometric Set                             [i]  │
+│     Isolate every element in a geometric set as a datum.         │
+│  ▶  Check Duplicate Names In Geometric Set                  [i]  │
+│     Scan a geometric set for elements that share a name.         │
+│                                                                  │
+├──────────────────────────────────────────────────────────────────┤
+│  Sync complete. +5/-0 folders, +71/-0 scripts, 0 updated.        │
+└──────────────────────────────────────────────────────────────────┘
+```
+
 ### Toolbar
 
 | Button | Action |
@@ -38,6 +60,21 @@ Tabs with no visible scripts are hidden automatically. If every script in a tab 
 
 Shows sync progress, script launch status, and exit codes at the bottom of the window.
 
+---
+
+## First Launch
+
+On first launch the app will:
+
+1. Create `%APPDATA%\CatiaMenuWin32\` to store settings and cached scripts
+2. Auto-detect your Python installation
+3. Sync scripts from the built-in `KaiUR/Pycatia_Scripts` repository
+4. Display scripts as clickable buttons organised by tab
+
+If sync fails with "Connect to internet to sync", check your internet connection. On a corporate network, see [GitHub Token](#github-token).
+
+---
+
 ## Running Scripts
 
 Click any script button to run it. The app will:
@@ -54,13 +91,13 @@ Configurable in Settings:
 - **Keep console open** — window stays open after the script finishes so you can read output and errors
 - Without Show console, scripts run silently in the background
 
-### Run with Arguments
-
-Right-click any script → **Run with Arguments...** to pass custom command line arguments.
-
 ### Stopping a Running Script
 
 Click the **■ Stop** button in the toolbar to terminate a script that is currently running in the background. The button is enabled only while a script is running and returns to the disabled (greyed) state once the script exits or is stopped. Use this if a script hangs or runs longer than expected.
+
+> **Note:** Only background (no-console) runs can be stopped this way. If **Show console** is enabled, close the console window directly or press `Ctrl+C` inside it.
+
+---
 
 ## Favourites
 
@@ -80,6 +117,32 @@ Favourites are also the source for the [Quick Launch Bar](#quick-launch-bar) —
 
 Favourites are stored in `%APPDATA%\CatiaMenuWin32\prefs.ini` and persist across restarts and syncs.
 
+---
+
+## Search / Filter
+
+A filter bar sits below the toolbar. Type any text to instantly filter the scripts in the current tab by name or purpose. Clear the box to show all scripts again. Filtering is case-insensitive.
+
+---
+
+## Script Details
+
+Right-click any script → **Script Details...** to open a full details dialog.
+
+![Script Details](https://raw.githubusercontent.com/KaiUR/CatiaMenuWin32/main/docs/images/Script_Details_V2.1.0.128.PNG)
+
+The dialog shows:
+- Script name, purpose, author, version, date
+- Code environment and CATIA release
+- Full description and requirements
+- Local cache path
+- Your personal note
+- Favourite and Hidden toggles
+
+Changes to the note, favourite, and hidden state are saved when you click OK.
+
+---
+
 ## Hiding Scripts
 
 Hiding a script removes it from view without deleting it from the cache.
@@ -97,22 +160,70 @@ Hidden scripts remain in the cache and will not reappear after a sync. If every 
 
 The tab reappears automatically as soon as any script in it is unhidden.
 
-## Keyboard Shortcuts
+---
 
-| Shortcut | Action |
-|----------|--------|
-| `F1` | Open Help |
-| `F5` | Refresh + Sync |
-| `F9` | Run last script |
-| `Ctrl+Tab` | Next tab |
-| `Ctrl+Shift+Tab` | Previous tab |
+## Script Notes
+
+Right-click any script → **Add Note...** (or **Edit Note...**) to attach a personal note. Notes are visible in the Script Details dialog and stored in `%APPDATA%\CatiaMenuWin32\prefs.ini`.
+
+---
+
+## Run with Arguments
+
+Right-click any script → **Run with Arguments...** to pass custom command line arguments when running the script.
+
+---
+
+## Sorting Scripts
+
+**☰ Menu → View → Sort Scripts** offers four sort modes:
+
+| Mode | Description |
+|------|-------------|
+| Default Order | Order from GitHub API or disk |
+| Alphabetical | A–Z by script name |
+| By Date | Most recent scripts first (from script header Date field) |
+| Most Used | Scripts you run most often appear first |
+
+The sort mode is saved in Settings and applied to all tabs.
+
+---
+
+## Settings
+
+Open via **☰ Menu → File → Settings...** or the **⚙** toolbar button. See the [Settings](Settings) page for full details.
+
+![Settings Dialog](https://raw.githubusercontent.com/KaiUR/CatiaMenuWin32/main/docs/images/Settings_Dialog_V2.1.0.128.PNG)
+
+The Settings dialog has five tabs: **General**, **Sync**, **Console**, **Window**, and **Quick Bar**.
+
+---
+
+## Script Sources
+
+Open via **☰ Menu → File → Sources...**. See the [Script Sources](Script-Sources) page for full details.
+
+![Script Sources Dialog](https://raw.githubusercontent.com/KaiUR/CatiaMenuWin32/main/docs/images/Script_Sources_Dialog_V2.1.0.128.PNG)
+
+The app can load scripts from three types of sources simultaneously: the built-in `KaiUR/Pycatia_Scripts` repository, additional GitHub repositories, and local folders on your machine.
+
+---
+
+## Update Dependencies
+
+Click **↓ Deps** (or **☰ Menu → Run → Update Dependencies**) to install Python packages required by the scripts.
+
+The app runs `pip install --upgrade pip && pip install --upgrade -r requirements.txt` for each configured source that has a `setup/requirements.txt` file. Each source runs in its own console window sequentially.
+
+Enable **Keep Update Deps console open** in Settings → Console to keep each window visible until you close it manually.
+
+---
 
 ## Quick Launch Bar
 
 The Quick Launch Bar is a small floating button bar giving one-click access to your favourite scripts without switching to the main window.
 
 ![Quick Launch Bar Dark](https://raw.githubusercontent.com/KaiUR/CatiaMenuWin32/main/docs/images/Quick_Launch_Bar_DarkMode_v2.1.0.128.PNG) ![Quick Launch Bar Light](https://raw.githubusercontent.com/KaiUR/CatiaMenuWin32/main/docs/images/Quick_Launch_Bar_LightMode_v2.1.0.128.PNG)
-
 
 ### Enabling
 
@@ -171,3 +282,49 @@ Clear both fields and click **OK** to disable target tracking — the bar will r
 ## System Tray
 
 When **Minimize to Tray** is enabled, closing the window hides the app to the system tray. Double-click the tray icon to restore it. Right-click the tray icon for a menu with Restore, Refresh, and Exit options.
+
+Enable **Start with Windows** to launch the app automatically at login. Combine with **Start Minimized** to have it start silently in the tray.
+
+---
+
+## Themes
+
+Switch between dark, light, and system-default themes via **☰ Menu → View → Theme**:
+
+- **System (default)** — follows your Windows theme setting automatically
+- **Dark** — always dark regardless of Windows setting
+- **Light** — always light regardless of Windows setting
+
+---
+
+## GitHub Token
+
+Without a token, GitHub allows **60 requests per hour per IP address**. A token raises this to **5,000 req/hr** and is required for private repositories.
+
+To add a token: open **☰ Menu → File → Settings...** → General tab → tick **Use token** and paste it in. See [Settings](Settings) for full details.
+
+> **Office / shared network users:** All users behind the same public IP share the 60/hr limit. Each user should set their own token.
+
+---
+
+## In-App Help
+
+Press **F1** or go to **☰ Menu → Help → Help Contents** to open the built-in help window. The window has a table of contents on the left and formatted topic content on the right. It is resizable and stays open while you work.
+
+---
+
+## Keyboard Shortcuts
+
+| Shortcut | Action |
+|----------|--------|
+| `F1` | Open Help |
+| `F5` | Refresh + Sync |
+| `F9` | Run last script |
+| `Ctrl+Tab` | Next tab |
+| `Ctrl+Shift+Tab` | Previous tab |
+
+---
+
+## Writing Scripts
+
+See the [Writing Scripts](Writing-Scripts) wiki page for the full guide on creating compatible scripts, including the required header format, folder structure, naming conventions, and persistent data pattern.
