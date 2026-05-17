@@ -62,6 +62,41 @@ Right-click any script → **Run with Arguments...** to pass custom command line
 
 Click the **■ Stop** button in the toolbar to terminate a script that is currently running in the background. The button is enabled only while a script is running and returns to the disabled (greyed) state once the script exits or is stopped. Use this if a script hangs or runs longer than expected.
 
+## Favourites
+
+Favourites give you quick access to the scripts you use most often.
+
+**To add a favourite:**
+- Right-click any script button → **Add to Favourites**
+- Or open **Script Details...** → tick the **Favourite** checkbox → click OK
+
+A dedicated **⭐ Favourites** tab appears at the far left of the tab bar as soon as you have at least one favourite. It disappears automatically when all favourites are removed.
+
+**To remove a favourite:**
+- Right-click the script → **Remove from Favourites**
+- Or open **Script Details...** → untick the **Favourite** checkbox → click OK
+
+Favourites are also the source for the [Quick Launch Bar](#quick-launch-bar) — every favourited script automatically appears as a button on the floating bar.
+
+Favourites are stored in `%APPDATA%\CatiaMenuWin32\prefs.ini` and persist across restarts and syncs.
+
+## Hiding Scripts
+
+Hiding a script removes it from view without deleting it from the cache.
+
+**To hide a script:**
+- Right-click any script → **Hide Script**
+- Or open **Script Details...** → tick the **Hidden** checkbox → click OK
+
+Hidden scripts remain in the cache and will not reappear after a sync. If every script in a tab is hidden, the tab itself disappears from the tab bar automatically.
+
+**To unhide scripts:**
+1. Go to **☰ Menu → File → Manage Hidden Scripts**
+2. Select one or more scripts from the list
+3. Click **Unhide** to restore selected scripts, or **Unhide All** to restore everything
+
+The tab reappears automatically as soon as any script in it is unhidden.
+
 ## Keyboard Shortcuts
 
 | Shortcut | Action |
