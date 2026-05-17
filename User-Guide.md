@@ -78,6 +78,7 @@ The Quick Launch Bar is a small floating button bar giving one-click access to y
 
 ![Quick Launch Bar Dark](https://raw.githubusercontent.com/KaiUR/CatiaMenuWin32/main/docs/images/Quick_Launch_Bar_DarkMode_v2.1.0.128.PNG) ![Quick Launch Bar Light](https://raw.githubusercontent.com/KaiUR/CatiaMenuWin32/main/docs/images/Quick_Launch_Bar_LightMode_v2.1.0.128.PNG)
 
+
 ### Enabling
 
 Go to **☰ Menu → View → Quick Bar → Enable Quick Bar**, or right-click the bar and tick **Enable Quick Bar**.
