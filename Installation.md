@@ -32,8 +32,8 @@ Click the **↓ Deps** button in the toolbar to upgrade pip and all required Pyt
 By default the app:
 
 - **Starts with Windows automatically** — launches at login via registry autorun (disable in Settings → Window → Start with Windows)
-- Does **not** minimize to the system tray — minimizes to the taskbar (enable Minimize to Tray in Settings)
-- **Starts minimized** to the taskbar on launch (disable Start Minimized in Settings to open the window immediately)
+- **Minimizes to the system tray** — closing or minimizing the window hides it to the tray; double-click the tray icon to restore (disable in Settings → Window → Minimize to Tray)
+- **Starts minimized** to the system tray on launch (disable Start Minimized in Settings → Window to open the window immediately on startup)
 
 These can all be changed in [Settings](Settings).
 
