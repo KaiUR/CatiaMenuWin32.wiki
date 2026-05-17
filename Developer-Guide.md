@@ -111,6 +111,80 @@ docs/        GitHub Pages documentation
 4. Tag from `main`: `git tag v1.x.x && git push origin v1.x.x`
 5. GitHub Actions builds, signs, and creates the release automatically
 
+---
+
+## Adding a New Setting
+
+1. **`main.h`** — add a field to the `Settings` struct
+2. **`settings.c` `Settings_Load`** — read it with `GetPrivateProfileInt` / `GetPrivateProfileString`; provide a sensible default
+3. **`settings.c` `Settings_Save`** — write it with `WritePrivateProfileInt` / `WritePrivateProfileString`
+4. **`res/resource.rc.in`** — add a control to the Settings dialog (`IDD_SETTINGS = 300`)
+5. **`src/resource.h`** — add an `IDC_*` define for the new control
+6. **`settings.c` `SettingsDlgProc`** — populate in `WM_INITDIALOG`; read back in the `IDOK` handler
+7. Use the setting wherever needed in the relevant `.c` file
+
+---
+
+## Adding a New Menu Item
+
+The hamburger menu is built entirely in `Window_ShowMenu` (`window.c`) and commands are dispatched in `Handle_Command` (`main.c`).
+
+1. **`src/resource.h`** — add `#define IDM_MY_ACTION <value>` (use the next available number in the `IDM_*` range)
+2. **`window.c` `Window_ShowMenu`** — add `AppendMenu(hSubMenu, MF_STRING, IDM_MY_ACTION, L"My Action")` to the appropriate sub-menu
+3. **`main.c` `Handle_Command`** — add a `case IDM_MY_ACTION:` branch; call a dedicated function for non-trivial logic
+4. For checkmark items, pass `MF_CHECKED`/`MF_UNCHECKED` to `AppendMenu` and toggle `g.cfg.*` + call `Settings_Save` in the handler
+
+> **Tray menu:** if the item should also appear in the system tray right-click menu, add it to `Window_ShowTrayMenu` the same way.
+
+---
+
+## Adding a New Dialog
+
+All modal dialogs are defined in `res/resource.rc.in` and handled by an `INT_PTR CALLBACK` dialog proc.
+
+1. **`src/resource.h`** — add `#define IDD_MY_DIALOG <value>` and any `IDC_*` control IDs
+2. **`res/resource.rc.in`** — add the `IDD_MY_DIALOG DIALOGEX` block with controls
+3. **Appropriate `.c` file** — implement `MyDlgProc(HWND, UINT, WPARAM, LPARAM)` handling `WM_INITDIALOG` (populate) and `IDOK`/`IDCANCEL` (read back / dismiss)
+4. **`main.h`** — declare `INT_PTR CALLBACK MyDlgProc(HWND, UINT, WPARAM, LPARAM);`
+5. **Caller** — open with `DialogBox(GetModuleHandle(NULL), MAKEINTRESOURCE(IDD_MY_DIALOG), g.hwnd, MyDlgProc)`
+
+For theme-aware dialogs: handle `WM_ERASEBKGND` with a `COL_BG()` brush, and call `Window_ApplyDarkMode(hwnd)` + `Window_ApplyThemeToChildren(hwnd)` in `WM_INITDIALOG`.
+
+---
+
+## Adding a New Script Source Type
+
+Script sources are synced in `sync.c`. To add a new type:
+
+1. Add fields to `Settings` in `main.h`
+2. Add load/save in `settings.c`
+3. Add a UI in `sources.c` (following the pattern of extra repos or local dirs)
+4. Add a sync function in `sync.c` following the pattern of `Sync_ExtraRepo`
+5. Call it from `Sync_Thread` and update `Sync_LoadManifest` to populate folders from the new source at startup
+
+---
+
+## Filter and Sort System
+
+### Filter
+
+The search box posts `EN_CHANGE` to `MainWndProc`. The handler copies the edit text to `g.filter_text` and calls `Tabs_ApplyFilter()` → `Tabs_RebuildButtons()`. For each non-hidden script, `Tabs_ScriptMatchesFilter` checks whether `name` or `meta.purpose` contains `g.filter_text` (case-insensitive substring). When the filter is empty all scripts are shown.
+
+### Sort
+
+`SortMode` is stored in `g.cfg.sort_mode`. `Tabs_ApplySort(fi)` sorts `g.folders[fi].scripts[]` in-place with `qsort`:
+
+| Mode | Order |
+|------|-------|
+| `SORT_ORDER` | GitHub API / disk order (no-op) |
+| `SORT_ALPHA` | A-Z by name (case-insensitive) |
+| `SORT_DATE` | Descending by `meta.date` |
+| `SORT_MOST_USED` | Descending by `run_count` |
+
+Call `Tabs_RebuildButtons` after `Tabs_ApplySort` to update the UI.
+
+---
+
 ## Thread Safety
 
 The app has two background threads (sync and updater) plus the UI thread. Three patterns govern cross-thread communication:
