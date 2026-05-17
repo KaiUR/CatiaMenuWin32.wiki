@@ -2,6 +2,8 @@
 
 Open via **☰ Menu → File → Settings...** or the **⚙** toolbar button.
 
+![Settings Dialog](https://raw.githubusercontent.com/KaiUR/CatiaMenuWin32/main/docs/images/Settings_Dialog_V2.1.0.128.PNG)
+
 The Settings dialog has five tabs:
 
 ---
@@ -52,7 +54,7 @@ Tick **Use token** and paste the token into the field. To generate a token: GitH
 |---------|---------|-------------|
 | Always on Top | On | Keep main window above other applications |
 | Minimize to Tray | On | Hide to system tray instead of taskbar when minimised |
-| Start with Windows | Off | Launch automatically at login via registry autorun |
+| Start with Windows | On | Launch automatically at login via registry autorun |
 | Start Minimized | On | Start hidden in the tray |
 | Theme | System | Dark, Light, or follow Windows setting |
 | Sort Scripts | Default Order | Default, Alphabetical, By Date, or Most Used |
@@ -65,7 +67,7 @@ Tick **Use token** and paste the token into the field. To generate a token: GitH
 
 | Setting | Default | Description |
 |---------|---------|-------------|
-| Enable Quick Launch Bar | Off | Show the floating icon toolbar |
+| Enable Quick Launch Bar | On | Show the floating icon toolbar |
 | Orientation | Vertical | Vertical (stacked column) or Horizontal (row) |
 | Stay on Top with Target App | On | Auto-elevate bar when the target app is in the foreground |
 | Target App | `CATIA V5` | Window-title substring to watch; empty = always visible, no topmost |

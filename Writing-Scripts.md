@@ -11,6 +11,7 @@ Any_Document_Scripts\
 Part_Document_Scripts\
 Process_Document_Scripts\
 Product_Document_Scripts\
+Shape_Generation_Scripts\
 ```
 
 The `setup\` folder is reserved for `requirements.txt` and never becomes a tab.

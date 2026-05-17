@@ -2,6 +2,8 @@
 
 ## The Interface
 
+![Main App Dark Mode](https://raw.githubusercontent.com/KaiUR/CatiaMenuWin32/main/docs/images/Main_App_DarkMode_V2.1.0.128.PNG)
+
 ### Toolbar
 
 | Button | Action |
@@ -15,6 +17,8 @@
 The top-right of the toolbar shows the current version and an update notification if a newer version is available.
 
 ### Search Bar
+
+![Search Filter](https://raw.githubusercontent.com/KaiUR/CatiaMenuWin32/main/docs/images/Search_V2.1.0.128.PNG)
 
 The filter bar below the toolbar filters scripts in the current tab in real time. Type any text to filter by name or purpose. Clear it to show all scripts. Filtering is case-insensitive — searching `iges` matches `IGES Export Curve AXIS`.
 
@@ -71,6 +75,8 @@ Click the **■ Stop** button in the toolbar to terminate a script that is curre
 ## Quick Launch Bar
 
 The Quick Launch Bar is a small floating button bar giving one-click access to your favourite scripts without switching to the main window.
+
+![Quick Launch Bar Dark](https://raw.githubusercontent.com/KaiUR/CatiaMenuWin32/main/docs/images/Quick_Launch_Bar_DarkMode_v2.1.0.128.PNG) ![Quick Launch Bar Light](https://raw.githubusercontent.com/KaiUR/CatiaMenuWin32/main/docs/images/Quick_Launch_Bar_LightMode_v2.1.0.128.PNG)
 
 ### Enabling
 

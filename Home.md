@@ -2,6 +2,8 @@
 
 Welcome to the CatiaMenuWin32 wiki. Use the sidebar to navigate between topics.
 
+![CatiaMenuWin32 Dark Mode](https://raw.githubusercontent.com/KaiUR/CatiaMenuWin32/main/docs/images/Main_App_DarkMode_V2.1.0.128.PNG)
+
 ## What is CatiaMenuWin32?
 
 CatiaMenuWin32 is a fast, native Windows application that syncs PyCATIA scripts directly from GitHub and presents them as one-click buttons — organised by tab, always up to date, always ready to run.

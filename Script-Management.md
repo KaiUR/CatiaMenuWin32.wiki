@@ -31,6 +31,8 @@ The sort mode is saved in Settings and applied on next launch.
 
 Right-click any script → **Script Details...** to see a full details dialog:
 
+![Script Details](https://raw.githubusercontent.com/KaiUR/CatiaMenuWin32/main/docs/images/Script_Details_V2.1.0.128.PNG)
+
 - Name, Purpose, Author, Version, Date
 - Code environment (e.g. Python 3.10.4, PyCATIA 0.8.3)
 - CATIA release compatibility
