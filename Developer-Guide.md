@@ -234,6 +234,30 @@ This pattern prevents double-close and double-terminate regardless of which side
 
 ---
 
+## Repeat-on-Double-Click Architecture
+
+State is stored in `AppState g` (see `main.h`):
+
+| Field | Purpose |
+|-------|---------|
+| `g.repeat_mode` | `true` while a script is looping |
+| `g.repeat_fi / repeat_si` | Folder / script index of the script to repeat |
+| `g.suppress_lbuttonup` | Suppresses the extra `WM_LBUTTONUP` that follows `WM_LBUTTONDBLCLK` |
+
+**Double-click sequence:** `WM_LBUTTONDOWN` → `WM_LBUTTONUP` (first click, runs script) → `WM_LBUTTONDBLCLK` (sets repeat state) → `WM_LBUTTONUP` (suppressed via `suppress_lbuttonup`).
+
+**Repeat trigger:** `WM_SCRIPT_STOPPED` in `MainWndProc` checks `g.repeat_mode` and calls `Runner_Run(g.repeat_fi, g.repeat_si)`.
+
+**Cancellation:** Escape (`WM_KEYDOWN`), single-click same script (`Handle_Command`), single-click different script, or **■ Stop** all clear `g.repeat_mode` before any run is triggered.
+
+**Quick Bar:** `CS_DBLCLKS` is set on the bar's window class so it receives `WM_LBUTTONDBLCLK`. `QuickBarProc` mirrors the main-window logic using `QB_GetFav` to resolve the hit index to `fi/si`.
+
+**Visual:** `Paint_ScriptButton` receives `bool repeat`; when true it draws amber (`COL_WARN`) border, accent bar, loop symbol ↻, and text. `QB_Paint` computes the same flag per button.
+
+**Console-mode guard:** Both `BtnSubclassProc` and `QuickBarProc` check `g.cfg.show_console` and show a status message instead of activating repeat, because console-mode scripts do not post `WM_SCRIPT_STOPPED`.
+
+---
+
 ## Code Style
 
 - C11, Win32 API only — no external libraries

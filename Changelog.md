@@ -6,6 +6,7 @@ For the full changelog see [docs/changelog.md](https://github.com/KaiUR/CatiaMen
 
 | Version | Highlights |
 |---------|-----------|
+| v2.1.1 | Repeat-on-double-click — double-click any script to loop it until Escape or a single click; amber visual indicator; per-context toggle (main window + Quick Bar); console-mode guard |
 | v2.1.0 | Stop Script button (■ Stop) terminates running background scripts; `CRITICAL_SECTION` race condition fix on sync; shell injection fix in `Runner_RunWithArgs`; HTTP timeouts; batch file UTF-16LE encoding fix; full `wcsncpy_s` migration; GDI/mutex leak fixes |
 | v2.0.8 | Default for Start with Windows, Quick Bar, and Auto-install updates all changed to On |
 | v2.0.7 | `resource.h` include guard fixed; duplicate control ID 502 resolved; `wcsncat_s` safety fixes; dead variable removed; CI workflow fixed (PR builds no longer compile `main`) |

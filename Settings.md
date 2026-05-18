@@ -45,6 +45,7 @@ Tick **Use token** and paste the token into the field. To generate a token: GitH
 | Show Python console | Off | Open a visible console when running scripts |
 | Keep console open | On | Keep console open after script finishes (`cmd /k` mode) |
 | Keep Deps console open | Off | Keep dependency install window open until manually closed |
+| Repeat on double-click (main window) | On | Enable [repeat mode](User-Guide#repeat-script-on-double-click) for scripts in the main window |
 
 ---
 
@@ -72,6 +73,7 @@ Tick **Use token** and paste the token into the field. To generate a token: GitH
 | Stay on Top with Target App | On | Auto-elevate bar when the target app is in the foreground |
 | Target App | `CATIA V5` | Window-title substring to watch; empty = always visible, no topmost |
 | Target Exe | `CNEXT.exe` | Process executable name to match alongside Target App; click **Browse…** to pick via file dialog; empty = any process |
+| Repeat on double-click (Quick Bar) | On | Enable [repeat mode](User-Guide#repeat-script-on-double-click) for Quick Bar buttons |
 
 The bar is sourced from your ⭐ Favourites tab. Right-click the bar for its own context menu, or access all options via **☰ Menu → View → Quick Bar**.
 

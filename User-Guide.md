@@ -276,6 +276,39 @@ Clear both fields and click **OK** to disable target tracking — the bar will r
 | On Top with Target App | Toggle topmost-with-target (greyed when no target set) |
 | Set Target App… | Set the window-title substring and optional process executable to track |
 | Reset Position | Move bar back to default position |
+| Repeat on Double-Click | Toggle [repeat mode](#repeat-script-on-double-click) for Quick Bar buttons |
+
+---
+
+## Repeat Script on Double-Click
+
+**Repeat mode** re-runs a script automatically after each completion, so you can run a macro repeatedly without clicking each time.
+
+### Starting repeat mode
+
+**Double-click** any script button in the main window, or **double-click** any button on the Quick Launch Bar.
+
+The button turns **amber** — amber border, amber left accent bar, amber label text, and a loop symbol **↻** — so you always know which script is looping. The status bar shows:
+
+> *Repeat: \<script name\>  •  Esc or click to stop*
+
+### Stopping repeat mode
+
+| Action | Result |
+|--------|--------|
+| Press **Escape** | Cancels repeat; the current run (if any) completes normally |
+| **Single-click the same script** | Cancels repeat; no extra run triggered |
+| **Single-click a different script** | Cancels repeat and runs the new script once |
+| Click **■ Stop** | Cancels repeat and terminates the current run |
+
+### Toggling the feature
+
+- **Main window:** **☰ Menu → Run → Repeat Script on Double-Click**, or **Settings → Console** tab
+- **Quick Bar:** right-click the bar → **Repeat on Double-Click**, or **☰ Menu → View → Quick Bar → Repeat on Double-Click**, or **Settings → Quick Bar** tab
+
+Both toggles default to **On** and are independent.
+
+> **Note:** Repeat is not available when **Show Python console window** is enabled — console-mode scripts run attached to a terminal and completion is not tracked.
 
 ---
 
@@ -322,6 +355,7 @@ Press **F1** or go to **☰ Menu → Help → Help Contents** to open the built-
 | `F9` | Run last script |
 | `Ctrl+Tab` | Next tab |
 | `Ctrl+Shift+Tab` | Previous tab |
+| `Escape` | Cancel repeat mode (when active) |
 
 ---
 
