@@ -6,6 +6,7 @@ For the full changelog see [docs/changelog.md](https://github.com/KaiUR/CatiaMen
 
 | Version | Highlights |
 |---------|-----------|
+| v2.1.4 | Running script green highlight — clicked button turns green (border, accent bar, label) while the script runs in background mode; clears on exit |
 | v2.1.2 | Auto-update fix — batch file was written as UTF-16LE which cmd.exe cannot execute; fixed by writing a plain ANSI bat with 8.3 short paths via GetShortPathNameW |
 | v2.1.1 | Repeat-on-double-click — double-click any script to loop it until Escape or a single click; amber visual indicator; per-context toggle (main window + Quick Bar); console-mode guard; global Escape/F9 hotkeys via WH_KEYBOARD_LL |
 | v2.1.0 | Stop Script button (■ Stop) terminates running background scripts; `CRITICAL_SECTION` race condition fix on sync; shell injection fix in `Runner_RunWithArgs`; HTTP timeouts; batch file UTF-16LE encoding fix; full `wcsncpy_s` migration; GDI/mutex leak fixes |

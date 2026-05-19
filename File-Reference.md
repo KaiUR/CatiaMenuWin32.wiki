@@ -79,7 +79,7 @@ All GDI rendering. Every function uses double-buffering (memory DC + `BitBlt`).
 
 - `Paint_MainWindow` — draws toolbar background, title, version, syncing indicator, update badge
 - `Paint_ToolbarButton` — owner-draw for `BS_OWNERDRAW` toolbar buttons (Menu, Refresh, Settings, Deps, Stop); handles `ODS_DISABLED` state (greyed) and applies red accent colours (`COL_STOP_ACTIVE`, `COL_STOP_HOT`) when the Stop button is active
-- `Paint_ScriptButton` — draws a script button with accent bar, arrow, label, purpose text, and `i` info badge
+- `Paint_ScriptButton` — draws a script button with accent bar, arrow, label, purpose text, and `i` info badge; accepts `bool repeat` and `bool running` — priority: repeat (amber) > running (green) > hot (blue)
 - `Paint_Tooltip` — draws the script info tooltip popup
 - `Tip_ComputeHeight` — measures tooltip height using `DT_CALCRECT` with correct font
 - `BtnSubclassProc` — subclass proc for script buttons; handles hover, `i` badge detection, tooltip show/hide
@@ -327,6 +327,17 @@ typedef struct {
     int    qbar_drag_ox;         /* drag start: cursor offset from left */
     int    qbar_drag_oy;         /* drag start: cursor offset from top */
     int    qbar_tip_idx;         /* button index shown in tip, -1 = none */
+
+    /* Double-click repeat mode */
+    bool   repeat_mode;          /* true while a script is looping */
+    int    repeat_fi;            /* folder index of the script to repeat */
+    int    repeat_si;            /* script index of the script to repeat */
+    bool   suppress_lbuttonup;   /* suppresses extra WM_LBUTTONUP after WM_LBUTTONDBLCLK */
+
+    /* Running state (background mode only) */
+    bool   script_running;       /* true while a background script is in flight */
+    int    run_fi;               /* folder index of the running script */
+    int    run_si;               /* script index of the running script */
 } AppState;
 ```
 
@@ -451,8 +462,8 @@ typedef struct {
 | `WM_TRAYICON` | `WM_USER+10` | System → Main | Tray icon mouse event |
 | `WM_UPDATE_AVAIL` | `WM_USER+11` | Thread → Main | Newer version found |
 | `WM_AUTO_REFRESH` | `WM_USER+12` | Timer → Main | Auto-refresh interval elapsed |
-| `WM_SCRIPT_STARTED` | `WM_USER+13` | Thread → Main | A background script started; enables the ■ Stop button |
-| `WM_SCRIPT_STOPPED` | `WM_USER+14` | Thread → Main | A background script exited or was terminated; disables the ■ Stop button |
+| `WM_SCRIPT_STARTED` | `WM_USER+13` | Thread → Main | A background script started; enables ■ Stop and turns the running button green |
+| `WM_SCRIPT_STOPPED` | `WM_USER+14` | Thread → Main | A background script exited or was terminated; disables ■ Stop and clears the green highlight |
 
 **Timer IDs:**
 
@@ -499,7 +510,7 @@ Fixed-colour constants (no theme variant):
 |----------|-------|----------|
 | `COL_ACCENT` | `RGB(82, 155, 245)` | Highlights, selected tabs, accent bars |
 | `COL_ACCENT_DIM` | `RGB(48, 92, 160)` | Dimmed accent for pressed states |
-| `COL_SUCCESS` | `RGB(80, 200, 120)` | Success/OK status indicators |
-| `COL_WARN` | `RGB(240, 190, 60)` | Warning status indicators |
+| `COL_SUCCESS` | `RGB(80, 200, 120)` | Success/OK indicators; running script button highlight |
+| `COL_WARN` | `RGB(240, 190, 60)` | Warning/repeat-mode indicators |
 | `COL_STAR` | `RGB(255, 200, 60)` | Favourite star badge |
 | `COL_TIP_BORDER` | `RGB(82, 155, 245)` | Tooltip popup border |

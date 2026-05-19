@@ -252,9 +252,9 @@ State is stored in `AppState g` (see `main.h`):
 
 **Quick Bar:** `CS_DBLCLKS` is set on the bar's window class so it receives `WM_LBUTTONDBLCLK`. `QuickBarProc` mirrors the main-window logic using `QB_GetFav` to resolve the hit index to `fi/si`.
 
-**Visual:** `Paint_ScriptButton` receives `bool repeat`; when true it draws amber (`COL_WARN`) border, accent bar, loop symbol ↻, and text. `QB_Paint` computes the same flag per button.
+**Visual:** `Paint_ScriptButton` receives `bool repeat` and `bool running`. Priority: repeat (amber) > running (green) > hot (blue). When `repeat`: amber (`COL_WARN`) border, accent bar, ↻ arrow, text. When `running`: green (`COL_SUCCESS`) border, accent bar, text. `QB_Paint` mirrors this per-button.
 
-**Console-mode guard:** Both `BtnSubclassProc` and `QuickBarProc` check `g.cfg.show_console` and show a status message instead of activating repeat, because console-mode scripts do not post `WM_SCRIPT_STOPPED`.
+**Console-mode guard:** Both `BtnSubclassProc` and `QuickBarProc` check `g.cfg.show_console` and show a status message instead of activating repeat, because console-mode scripts do not post `WM_SCRIPT_STOPPED`. The running highlight also only appears in background mode for the same reason.
 
 ---
 

@@ -91,6 +91,10 @@ Configurable in Settings:
 - **Keep console open** — window stays open after the script finishes so you can read output and errors
 - Without Show console, scripts run silently in the background
 
+### Running Script Highlight
+
+When a script is running in background mode (no console), the button turns **green** — border, left accent bar, and label text — for the duration of the run. The highlight clears automatically when the script exits or is stopped.
+
 ### Stopping a Running Script
 
 Click the **■ Stop** button in the toolbar to terminate a script that is currently running in the background. The button is enabled only while a script is running and returns to the disabled (greyed) state once the script exits or is stopped. Use this if a script hangs or runs longer than expected.
