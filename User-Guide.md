@@ -58,7 +58,7 @@ Tabs with no visible scripts are hidden automatically. If every script in a tab 
 
 ### Status Bar
 
-Shows sync progress, script launch status, and exit codes at the bottom of the window.
+Shows sync progress, script launch status, and exit codes at the bottom of the window. When the app starts offline and **Show cached scripts when offline** is enabled in Settings → Sync, the status bar displays an amber warning indicating that the scripts shown may be out of date.
 
 ---
 
@@ -71,7 +71,7 @@ On first launch the app will:
 3. Sync scripts from the built-in `KaiUR/Pycatia_Scripts` repository
 4. Display scripts as clickable buttons organised by tab
 
-If sync fails with "Connect to internet to sync", check your internet connection. On a corporate network, see [GitHub Token](#github-token).
+If sync fails with no internet, no script buttons appear by default. Enable **Show cached scripts when offline** in Settings → Sync to display previously synced scripts with an amber status bar warning instead. On a corporate network, see [GitHub Token](#github-token).
 
 ---
 
