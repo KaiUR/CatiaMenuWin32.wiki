@@ -35,6 +35,7 @@ Tick **Use token** and paste the token into the field. To generate a token: GitH
 | Check for updates on startup | On | Notify when a newer app version is available |
 | Auto-install updates | Off | Download and install new versions automatically; also applies when using **Help → Check for Updates…** manually |
 | Auto-refresh every N hours | 6 | Background sync interval (0 = disabled) |
+| Show cached scripts when offline | Off | When on, previously synced scripts are displayed if GitHub cannot be reached; an amber status bar warning is shown. When off (default), no buttons appear if the startup sync fails |
 
 ---
 
