@@ -300,7 +300,7 @@ The button turns **amber** — amber border, amber left accent bar, amber label 
 
 | Action | Result |
 |--------|--------|
-| Press **Escape** | Cancels repeat; the current run (if any) completes normally |
+| Press **Escape** | Cancels repeat and stops the currently running background script |
 | **Single-click the same script** | Cancels repeat; no extra run triggered |
 | **Single-click a different script** | Cancels repeat and runs the new script once |
 | Click **■ Stop** | Cancels repeat and terminates the current run |
@@ -359,7 +359,7 @@ Press **F1** or go to **☰ Menu → Help → Help Contents** to open the built-
 | `F9` | Run last script |
 | `Ctrl+Tab` | Next tab |
 | `Ctrl+Shift+Tab` | Previous tab |
-| `Escape` | Cancel repeat mode (when active) |
+| `Escape` | Cancel repeat mode and stop running script (when active) |
 
 ---
 

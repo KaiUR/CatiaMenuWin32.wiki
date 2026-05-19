@@ -248,7 +248,7 @@ State is stored in `AppState g` (see `main.h`):
 
 **Repeat trigger:** `WM_SCRIPT_STOPPED` in `MainWndProc` checks `g.repeat_mode` and calls `Runner_Run(g.repeat_fi, g.repeat_si)`.
 
-**Cancellation:** Escape (`WM_KEYDOWN`), single-click same script (`Handle_Command`), single-click different script, or **■ Stop** all clear `g.repeat_mode` before any run is triggered.
+**Cancellation:** Escape (`WM_KEYDOWN`) in both `MainWndProc` and `QuickBarProc` clears `g.repeat_mode` and calls `Runner_Stop()` to terminate any running script. Single-click same script (`Handle_Command`), single-click different script, or **■ Stop** all clear `g.repeat_mode` before any run is triggered.
 
 **Quick Bar:** `CS_DBLCLKS` is set on the bar's window class so it receives `WM_LBUTTONDBLCLK`. `QuickBarProc` mirrors the main-window logic using `QB_GetFav` to resolve the hit index to `fi/si`.
 
