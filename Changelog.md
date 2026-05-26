@@ -6,6 +6,7 @@ For the full changelog see [docs/changelog.md](https://github.com/KaiUR/CatiaMen
 
 | Version | Highlights |
 |---------|-----------|
+| v2.2.0 | Script source tinting (warm/cool button tints for local/extra-repo scripts; Settings → Window checkbox, default On); scroll flicker fix (removed `SW_ERASE`, added `WM_ERASEBKGND` suppression, `WS_CLIPSIBLINGS`); Script Output Log window (≡ Log toolbar button, Consolas log with timestamped headers and completion footers, syntax highlighting, dark mode, buffered even when closed) |
 | v2.1.6 | Show cached scripts when offline — new Settings → Sync checkbox (default Off); amber status bar warning; fix: sync thread was clearing the startup cache before the internet check |
 | v2.1.5 | Escape stops script; single green highlight — Escape in Quick Bar now also calls `Runner_Stop()` (not just `Repeat_Stop()`); `Runner_Run` invalidates the previously highlighted button before overwriting `g.run_fi`/`g.run_si` so only one button is green |
 | v2.1.4 | Running script green highlight — clicked button turns green (border, accent bar, label) while the script runs in background mode; clears on exit |

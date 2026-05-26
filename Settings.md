@@ -60,6 +60,7 @@ Tick **Use token** and paste the token into the field. To generate a token: GitH
 | Start Minimized | On | Start hidden in the tray |
 | Theme | System | Dark, Light, or follow Windows setting |
 | Sort Scripts | Default Order | Default, Alphabetical, By Date, or Most Used |
+| Tint local and extra-repo script buttons differently | On | Applies a subtle background tint to buttons loaded from local folder sources (warm rose) and extra GitHub repositories (cool green), making the script origin visible at a glance. Built-in scripts remain untinted. |
 
 > **Note:** Theme, Always on Top, Window behaviour, and Sort Scripts are also accessible via **☰ Menu → View** and **☰ Menu → Window** without opening Settings.
 

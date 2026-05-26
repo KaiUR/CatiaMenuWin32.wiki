@@ -8,7 +8,7 @@
 ┌──────────────────────────────────────────────────────────────────┐
 │  CATIA Macro Menu                                      -  [ ]  x │
 ├──────────────────────────────────────────────────────────────────┤
-│  [Menu] [Refresh] [Settings] [Deps] [Stop]          v2.1.0.128   │
+│  [Menu] [Refresh] [Settings] [Deps] [Stop] [Log]    v2.2.0.xxx   │
 ├──────────────────────────────────────────────────────────────────┤
 │  Filter scripts...                                               │
 ├──────────────────────────────────────────────────────────────────┤
@@ -35,6 +35,7 @@
 | ⚙ Settings | Open the settings dialog |
 | ↓ Deps | Install/update Python dependencies |
 | ■ Stop | Stop the currently running background script (disabled when idle) |
+| ≡ Log | Open the script output log window to view stdout/stderr from background runs |
 
 The top-right of the toolbar shows the current version and an update notification if a newer version is available.
 
@@ -55,6 +56,16 @@ Tabs with no visible scripts are hidden automatically. If every script in a tab 
 - **Left-click** the button to run the script
 - **Hover** the `i` badge on the right to see the script tooltip (Purpose, Author, Version, Date, Description)
 - **Right-click** for the full context menu
+
+When **Tint local and extra-repo script buttons differently** is enabled in **Settings → Window** (default: On), button backgrounds are tinted based on the script's source:
+
+| Tint | Source |
+|------|--------|
+| Warm rose | Script is from a local folder source |
+| Cool green | Script is from an extra GitHub repository |
+| No tint | Script is from the built-in KaiUR/Pycatia_Scripts repository |
+
+The same tinting applies to Quick Launch Bar buttons.
 
 ### Status Bar
 
@@ -100,6 +111,30 @@ When a script is running in background mode (no console), the button turns **gre
 Click the **■ Stop** button in the toolbar to terminate a script that is currently running in the background. The button is enabled only while a script is running and returns to the disabled (greyed) state once the script exits or is stopped. Use this if a script hangs or runs longer than expected.
 
 > **Note:** Only background (no-console) runs can be stopped this way. If **Show console** is enabled, close the console window directly or press `Ctrl+C` inside it.
+
+### Script Output Log
+
+When scripts run in background mode (no console), all stdout and stderr output is captured and shown in the **Script Output Log** window.
+
+- Click **≡ Log** in the toolbar to open the log window at any time — even before a script runs or after it finishes.
+- Each run is framed by a **header** and a **completion footer**:
+  ```
+  === ScriptName  (HH:MM:SS) ===
+  ... script output ...
+  --- Finished successfully. ---
+  ```
+  The footer reads `--- Stopped by user. ---` if stopped via **■ Stop**, or `--- Exited with code N. ---` for a non-zero exit.
+- **Syntax highlighting** colours output lines automatically:
+  - Header lines (`===`) → accent blue
+  - `--- Finished successfully. ---` → green
+  - `--- Stopped by user. ---` → amber
+  - `--- Exited with code N. ---` → red
+  - Lines containing `Error`, `Exception`, `Traceback`, `Fatal` → red
+  - Lines containing `Warning` → amber
+- Output is **buffered internally** — nothing is lost if the window is closed during a run.
+- The window follows the current dark/light theme and uses a Consolas monospace font.
+
+> **Note:** Output is only captured in background mode. When **Show console** is enabled in Settings, output appears in the console window instead.
 
 ---
 
