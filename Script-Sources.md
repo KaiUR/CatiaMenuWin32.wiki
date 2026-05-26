@@ -56,3 +56,5 @@ If a source has a `setup/requirements.txt` file, clicking **↓ Deps** will inst
 ## Rate Limits
 
 Without a GitHub token, the API allows 60 requests per hour. On office or shared networks this may be reached quickly. Add a token in [Settings](Settings) to raise the limit to 5000 requests per hour.
+
+Each source uses its own token (or falls back to the global token in Settings). If the built-in repository fails to connect, extra repositories and local folders are still synced independently.
