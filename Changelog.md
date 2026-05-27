@@ -6,6 +6,7 @@ For the full changelog see [docs/changelog.md](https://github.com/KaiUR/CatiaMen
 
 | Version | Highlights |
 |---------|-----------|
+| v2.4.1 | Local script run fix: `Runner_Run` now uses `s->local` directly for local directory scripts and skips download and SHA checks, fixing "Failed to download script from GitHub" error when running local scripts |
 | v2.4.0 | Improved help window: accent-blue topic header strip; 11 pt body / 16 pt titles; accent-blue section sub-headings; Note: callout styling; minimum size 680×460. Open in Editor Windows 10 fix: falls back to `.txt` default app handler (user's text editor) instead of `open` verb which launched Python |
 | v2.3.2 | Export / Import Settings — per-token selection (one checkbox per token); General settings split into Python path / Cache folder / Options+theme+window+QBar checkboxes so machine-specific paths can be excluded when sharing |
 | v2.3.1 | Export / Import Settings fix — dialog now shows individual checkboxes per repository and local folder instead of coarse all-or-nothing section toggles |
