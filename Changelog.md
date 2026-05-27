@@ -6,6 +6,7 @@ For the full changelog see [docs/changelog.md](https://github.com/KaiUR/CatiaMen
 
 | Version | Highlights |
 |---------|-----------|
+| v2.3.2 | Export / Import Settings — per-token selection (one checkbox per token); General settings split into Python path / Cache folder / Options+theme+window+QBar checkboxes so machine-specific paths can be excluded when sharing |
 | v2.3.1 | Export / Import Settings fix — dialog now shows individual checkboxes per repository and local folder instead of coarse all-or-nothing section toggles |
 | v2.3.0 | Selective Export / Import Settings — per-item selection of repos and local folders; General settings and token toggles; Open in Editor Win10 fix (falls back from shell `edit` verb to `open` via `ShellExecuteExW + SEE_MASK_FLAG_NO_UI`) |
 | v2.2.2 | Extra repo sync fix: extra repositories now sync even when the main repo is unreachable; all folders of an extra repo are now downloaded (buffer aliasing bug meant only the first folder was ever fetched) |

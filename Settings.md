@@ -93,16 +93,22 @@ The **Reset to Defaults** button resets all settings to their factory defaults. 
 
 The **Export...** and **Import...** buttons at the bottom of the dialog let you back up and restore your configuration selectively.
 
-Both buttons open a section-selection dialog first where you choose what to transfer:
+Both buttons open a selection dialog divided into three sections:
 
-| Section | What it covers |
-|---|---|
-| **General settings** | Python path, all options (sync, console, updates), theme, window behaviour, Quick Bar |
-| **Script sources** | Extra GitHub repositories and local script folders |
-| **Tokens** | GitHub main token and per-repository tokens |
+**General settings** — three independent checkboxes:
 
-**Export...** — writes only the selected sections to a new `.ini` file of your choice. Uncheck **Tokens** to produce a portable file that does not contain sensitive data.
+| Checkbox | What it covers | Shareable? |
+|---|---|---|
+| **Python path** | Path to the Python executable | No — machine-specific |
+| **Cache folder** | Path to the script cache directory | No — machine-specific |
+| **Options, theme, window & Quick Bar** | All sync, console, and display options; theme; window behaviour; Quick Bar preferences | Yes — portable |
 
-**Import...** — merges only the selected sections from a previously exported file into the running configuration. Everything else stays as-is. Settings take effect immediately (theme, autorun, Quick Bar, sort mode) and the Settings dialog closes automatically. `prefs.ini` (favourites, notes, run counts) is never affected.
+**Extra Repositories** and **Local Folders** — each item listed with its own checkbox so you pick exactly which sources to transfer.
 
-> **Tip:** To copy just your script sources to another machine, export with only **Script sources** checked. On the other machine, import the same file with **Script sources** checked — your Python path and options are left untouched.
+**Tokens** — one checkbox per available token (GitHub account token + one per repo that has a token). Uncheck any you do not want to include.
+
+**Export...** — choose what to include, then pick a destination `.ini` file.
+
+**Import...** — choose a source `.ini` file first, then the dialog shows what is available in that file. Repos and local folders are **appended** to your current sources — nothing is removed or replaced. Duplicate URLs/paths are skipped silently; if a duplicate repo carries a token you are prompted to keep the existing or imported one. Settings take effect immediately and the dialog closes. `prefs.ini` (favourites, notes, run counts) is never affected.
+
+> **Tip:** To share portable preferences with a colleague, uncheck **Python path** and **Cache folder** before exporting. They get your options, theme, and Quick Bar settings without machine-specific paths.
