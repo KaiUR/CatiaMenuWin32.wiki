@@ -395,7 +395,7 @@ To add a token: open **☰ Menu → File → Settings...** → General tab → t
 
 ## In-App Help
 
-Press **F1** or go to **☰ Menu → Help → Help Contents** to open the built-in help window. The window has a table of contents on the left and formatted topic content on the right. It is resizable and stays open while you work.
+Press **F1** or go to **☰ Menu → Help → Help Contents** to open the built-in help window. The window has a topic list on the left and formatted content on the right. A coloured header strip above the content shows the current topic name at a glance. It is resizable and stays open while you work.
 
 ---
 
