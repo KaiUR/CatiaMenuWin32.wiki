@@ -6,6 +6,7 @@ For the full changelog see [docs/changelog.md](https://github.com/KaiUR/CatiaMen
 
 | Version | Highlights |
 |---------|-----------|
+| v2.3.0 | Selective Export / Import Settings — section-selection dialog lets you choose General settings, Script sources, and/or Tokens independently; Open in Editor Win10 fix (falls back from shell `edit` verb to `open` via `ShellExecuteExW + SEE_MASK_FLAG_NO_UI`) |
 | v2.2.2 | Extra repo sync fix: extra repositories now sync even when the main repo is unreachable; all folders of an extra repo are now downloaded (buffer aliasing bug meant only the first folder was ever fetched) |
 | v2.2.1 | Right-click context menu: Open Script Location (all scripts, opens folder in Explorer); Open with Default App (all scripts); Open in Editor (local scripts only, uses shell edit verb — e.g. VS Code, Notepad++) |
 | v2.2.0 | Script source tinting (warm/cool button tints for local/extra-repo scripts; Settings → Window checkbox, default On); scroll flicker fix (removed `SW_ERASE`, added `WM_ERASEBKGND` suppression, `WS_CLIPSIBLINGS`); Script Output Log window (≡ Log toolbar button, Consolas log with timestamped headers and completion footers, syntax highlighting, dark mode, buffered even when closed) |

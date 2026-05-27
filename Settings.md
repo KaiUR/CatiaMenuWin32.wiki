@@ -86,3 +86,23 @@ See [User Guide — Quick Launch Bar](User-Guide#quick-launch-bar) for full beha
 ## Reset to Defaults
 
 The **Reset to Defaults** button resets all settings to their factory defaults. Script sources (extra repos and local folders) are not affected.
+
+---
+
+## Export / Import Settings
+
+The **Export...** and **Import...** buttons at the bottom of the dialog let you back up and restore your configuration selectively.
+
+Both buttons open a section-selection dialog first where you choose what to transfer:
+
+| Section | What it covers |
+|---|---|
+| **General settings** | Python path, all options (sync, console, updates), theme, window behaviour, Quick Bar |
+| **Script sources** | Extra GitHub repositories and local script folders |
+| **Tokens** | GitHub main token and per-repository tokens |
+
+**Export...** — writes only the selected sections to a new `.ini` file of your choice. Uncheck **Tokens** to produce a portable file that does not contain sensitive data.
+
+**Import...** — merges only the selected sections from a previously exported file into the running configuration. Everything else stays as-is. Settings take effect immediately (theme, autorun, Quick Bar, sort mode) and the Settings dialog closes automatically. `prefs.ini` (favourites, notes, run counts) is never affected.
+
+> **Tip:** To copy just your script sources to another machine, export with only **Script sources** checked. On the other machine, import the same file with **Script sources** checked — your Python path and options are left untouched.
