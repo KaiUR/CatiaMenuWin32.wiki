@@ -67,9 +67,17 @@ When **Tint local and extra-repo script buttons differently** is enabled in **Se
 
 The same tinting applies to Quick Launch Bar buttons.
 
+When the app is **offline** and **Show cached scripts when offline** is enabled, tinting switches to indicate stale data:
+
+| Tint | Source |
+|------|--------|
+| Red | Script is from the built-in KaiUR/Pycatia_Scripts repository |
+| Dark orange-red | Script is from an extra GitHub repository |
+| Unchanged | Script is from a local folder (always current, never tinted red) |
+
 ### Status Bar
 
-Shows sync progress, script launch status, and exit codes at the bottom of the window. When the app starts offline and **Show cached scripts when offline** is enabled in Settings → Sync, the status bar displays an amber warning indicating that the scripts shown may be out of date.
+Shows sync progress, script launch status, and exit codes at the bottom of the window. When the app is offline and **Show cached scripts when offline** is enabled in Settings → Sync, the status bar displays an amber warning indicating that the scripts shown may be out of date. Script buttons are also tinted red/orange-red to make the offline state visible at a glance.
 
 ---
 
