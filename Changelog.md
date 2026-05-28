@@ -6,6 +6,7 @@ For the full changelog see [docs/changelog.md](https://github.com/KaiUR/CatiaMen
 
 | Version | Highlights |
 |---------|-----------|
+| v2.4.4 | Empty folder sync fix: extra repo folders containing no `.py` files are now silently skipped instead of creating empty tabs |
 | v2.4.3 | Offline refresh fixes: scripts and local scripts no longer clear when Refresh is pressed offline with cached mode on; enabling cached scripts while already offline now reloads from disk immediately without restart; tooltip reappear fix after button rebuild; offline script tinting — main-repo scripts turn red, extra-repo scripts turn a distinct second red, local scripts unchanged |
 | v2.4.2 | Thread-safety fix: resolved race condition causing crash on Refresh; `cs_folders` now held for the entire parse loop in `GitHub_ParseFolder`, `GitHub_ParseRoot`, and `Sync_MergeFolder`; UI-thread paint paths (`WM_DRAWITEM`, tooltip) copy the `Script` struct under the lock before reading |
 | v2.4.1 | Local script run fix: `Runner_Run` now uses `s->local` directly for local directory scripts and skips download and SHA checks, fixing "Failed to download script from GitHub" error when running local scripts |
