@@ -27,6 +27,49 @@ On first launch the app will:
 
 Click the **↓ Deps** button in the toolbar to upgrade pip and all required Python packages automatically. This runs `pip install --upgrade pip` then `pip install --upgrade -r requirements.txt` for each configured source.
 
+## Using a Virtual Environment (optional)
+
+A Python virtual environment keeps the script dependencies isolated from your global Python installation. This is useful if you use Python for other projects and want to avoid package conflicts.
+
+**Create the environment:**
+
+```
+python -m venv C:\path\to\your\venv
+```
+
+A convenient location is a `venv` folder alongside the scripts cache, for example:
+
+```
+%APPDATA%\CatiaMenuWin32\venv
+```
+
+**Install the script dependencies into it:**
+
+```
+C:\path\to\your\venv\Scripts\activate
+pip install -r setup\requirements.txt
+```
+
+Or use the path to the Pycatia_Scripts `requirements.txt` directly:
+
+```
+C:\path\to\your\venv\Scripts\pip install pycatia wxPython xlsxwriter
+```
+
+**Point CatiaMenuWin32 at the environment:**
+
+1. Open **☰ Menu → File → Settings...** → **General** tab
+2. Click **Browse...** next to **Python Interpreter**
+3. Navigate to `python.exe` inside the venv's `Scripts` folder:
+   `C:\path\to\your\venv\Scripts\python.exe`
+4. Click **OK**
+
+The app calls Python directly by full path, so the venv does **not** need to be activated in a terminal first.
+
+> **Tip:** After changing the Python path, click **↓ Deps** to install all required packages into the new environment.
+
+---
+
 ## Default Behaviour
 
 By default the app:

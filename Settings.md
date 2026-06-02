@@ -14,6 +14,10 @@ The Settings dialog has five tabs:
 
 Full path to `python.exe`. Click **Browse...** to locate it. If left blank the app auto-detects Python from your PATH and common installation locations.
 
+To use a **virtual environment**, browse to `python.exe` inside the venv's `Scripts` folder — for example `C:\My_Venv\Scripts\python.exe`. The app calls Python directly by full path, so the venv does not need to be activated in a terminal. After pointing to a new environment, click **↓ Deps** to install the required packages into it.
+
+See [Installation — Virtual Environment](Installation#using-a-virtual-environment-optional) for full setup steps.
+
 ### Script Cache Folder
 
 Where downloaded scripts are stored locally. Defaults to `%APPDATA%\CatiaMenuWin32\scripts`. Click **Browse...** to change it.
