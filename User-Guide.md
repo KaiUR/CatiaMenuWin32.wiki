@@ -142,6 +142,15 @@ When scripts run in background mode (no console), all stdout and stderr output i
 - Output is **buffered internally** — nothing is lost if the window is closed during a run.
 - The window follows the current dark/light theme and uses a Consolas monospace font.
 
+**Log window controls:**
+
+- **Right-click** anywhere in the log area for a context menu:
+  - **Copy** — copies selected text to the clipboard (grayed when nothing is selected)
+  - **Select All** — selects all log text
+  - **Clear log** — clears the log
+- **Save log...** — saves the full session buffer to a UTF-8 text file via a Save As dialog
+- **Clear** — clears the log from both the window and the internal buffer; new output will still be captured afterwards
+
 > **Note:** Output is only captured in background mode. When **Show console** is enabled in Settings, output appears in the console window instead.
 
 ---

@@ -6,6 +6,7 @@ For the full changelog see [docs/changelog.md](https://github.com/KaiUR/CatiaMen
 
 | Version | Highlights |
 |---------|-----------|
+| v2.5.0 | Virtual environment management (Create venv / Browse venv... / Use global Python / Delete venv buttons in Settings → General); log window right-click context menu (Copy / Select All / Clear log); Save log... and Clear buttons; log buttons themed to dark/light mode |
 | v2.4.5 | Extra repo sync infinite loop fix: inner loop now advances past the `"type"` value on every path; GitHub API returns `"type"` after `name`/`sha` so the old pointer positions caused the same object to be re-parsed forever |
 | v2.4.4 | Empty folder sync fix: extra repo folders containing no `.py` files are now silently skipped instead of creating empty tabs |
 | v2.4.3 | Offline refresh fixes: scripts and local scripts no longer clear when Refresh is pressed offline with cached mode on; enabling cached scripts while already offline now reloads from disk immediately without restart; tooltip reappear fix after button rebuild; offline script tinting — main-repo scripts turn red, extra-repo scripts turn a distinct second red, local scripts unchanged |
