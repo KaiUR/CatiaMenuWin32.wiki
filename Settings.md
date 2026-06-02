@@ -16,6 +16,8 @@ Full path to `python.exe`. Click **Browse...** to locate it. If left blank the a
 
 To use a **virtual environment**, browse to `python.exe` inside the venv's `Scripts` folder — for example `C:\My_Venv\Scripts\python.exe`. The app calls Python directly by full path, so the venv does not need to be activated in a terminal. After pointing to a new environment, click **↓ Deps** to install the required packages into it.
 
+**Create venv button:** Click **Create venv** to automatically create a virtual environment at `%APPDATA%\CatiaMenuWin32\venv` using the Python executable currently shown in the path field. On success, the path field is updated to point to the new environment's `python.exe`. Click OK to save, then click **↓ Deps** to install packages into it.
+
 See [Installation — Virtual Environment](Installation#using-a-virtual-environment-optional) for full setup steps.
 
 ### Script Cache Folder
