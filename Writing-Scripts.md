@@ -8,10 +8,12 @@ Scripts must be placed in a subfolder — the subfolder name becomes the tab nam
 
 ```
 Any_Document_Scripts\
+Drawing_Document_Scripts\
 Part_Document_Scripts\
 Process_Document_Scripts\
 Product_Document_Scripts\
 Shape_Generation_Scripts\
+Utility_Scripts\
 ```
 
 The `setup\` folder is reserved for `requirements.txt` and never becomes a tab.
@@ -39,6 +41,10 @@ Every script must include a structured metadata header that the app reads to dis
                     pycatia
                     Catia V5 running with an open part document.
     -----------------------------------------------------------------------------------------------------------------------
+
+    Change:
+
+    -----------------------------------------------------------------------------------------------------------------------
 '''
 ```
 
@@ -49,6 +55,7 @@ Every script must include a structured metadata header that the app reads to dis
 - **Description** — full detail; continuation lines must be indented
 - **dependencies** — list all pip packages required
 - **requirements** — describes the CATIA state needed to run the script
+- **Change** — required change log; add one entry per version bump with the date and a short description of what changed
 
 ## Naming
 
