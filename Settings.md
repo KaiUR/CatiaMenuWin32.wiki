@@ -82,6 +82,15 @@ Tick **Use token** and paste the token into the field. To generate a token: GitH
 | Target App | `CATIA V5` | Window-title substring to watch; empty = always visible, no topmost |
 | Target Exe | `CNEXT.exe` | Process executable name to match alongside Target App; click **Browse…** to pick via file dialog; empty = any process |
 | Repeat on double-click (Quick Bar) | On | Enable [repeat mode](User-Guide#repeat-script-on-double-click) for Quick Bar buttons |
+| Enable global hotkey | On | Register the system-wide [show/hide hotkey](User-Guide#showhide-hotkey) |
+| Hotkey modifiers | Ctrl + Alt | Ctrl, Alt, Shift and/or Win — at least one is required |
+| Hotkey key | `Q` | A–Z, 0–9 or F1–F12 |
+
+### Show / Hide Hotkey
+
+The hotkey toggles the bar from any application, so you can dismiss and restore it without leaving CATIA. It flips the same setting as **Enable Quick Launch Bar**, so both menus and this checkbox always agree, and the state persists across restarts. The current combination is shown next to **Enable Quick Bar** in the View menu and the bar's right-click menu.
+
+At least one modifier is required — without one, the key would be captured in *every* application, so the dialog will not accept the combination. If another application already owns the combination, Windows refuses to register it and the status bar tells you.
 
 The bar is sourced from your ⭐ Favourites tab. Right-click the bar for its own context menu, or access all options via **☰ Menu → View → Quick Bar**.
 

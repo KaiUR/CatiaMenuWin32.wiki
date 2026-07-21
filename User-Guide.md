@@ -297,7 +297,23 @@ The Quick Launch Bar is a small floating button bar giving one-click access to y
 
 ### Enabling
 
-Go to **☰ Menu → View → Quick Bar → Enable Quick Bar**, or right-click the bar and tick **Enable Quick Bar**.
+Go to **☰ Menu → View → Quick Bar → Enable Quick Bar**, or right-click the bar and tick **Enable Quick Bar**. You can also press the [show/hide hotkey](#showhide-hotkey) — **Ctrl+Alt+Q** by default — from anywhere.
+
+### Show/hide hotkey
+
+A system-wide hotkey toggles the bar without switching away from whatever you are working in. The default is **Ctrl+Alt+Q**, and it works while CATIA (or any other application) has focus.
+
+The hotkey toggles the same setting as the menu item, so the tick in the View menu and the right-click menu always reflects what the hotkey did, and the state is remembered next time you start the app. The current combination is shown next to **Enable Quick Bar** in both menus.
+
+To change it, go to **Settings → Quick Bar → Show / Hide Hotkey**:
+
+- **Enable global hotkey** — untick to release the hotkey entirely
+- **Ctrl / Alt / Shift / Win** — at least one modifier is required. A bare key would be captured in *every* application, not just this one, so the dialog will not accept a combination without a modifier
+- **Key** — any letter, digit, or F1–F12
+
+If another application has already claimed the combination, Windows refuses to register it and the status bar tells you so. Pick a different combination in that case.
+
+> **Note:** If you have set a **Target App** and it is not currently on screen, the bar stays hidden until a visible target window appears — the hotkey still records your choice, and the status bar says so.
 
 ### Buttons
 
@@ -341,7 +357,7 @@ Clear both fields and click **OK** to disable target tracking — the bar will r
 
 | Option | Description |
 |--------|-------------|
-| Enable Quick Bar | Toggle the bar on or off |
+| Enable Quick Bar | Toggle the bar on or off — the configured [hotkey](#showhide-hotkey) is shown alongside |
 | Horizontal / Vertical | Switch orientation |
 | On Top with Target App | Toggle topmost-with-target (greyed when no target set) |
 | Set Target App… | Set the window-title substring and optional process executable to track |
@@ -423,6 +439,7 @@ Press **F1** or go to **☰ Menu → Help → Help Contents** to open the built-
 | `F1` | Open Help |
 | `F5` | Refresh + Sync |
 | `F9` | Run last script |
+| `Ctrl+Alt+Q` | Show / hide the [Quick Launch Bar](#showhide-hotkey) — works from any application; configurable |
 | `Ctrl+Tab` | Next tab |
 | `Ctrl+Shift+Tab` | Previous tab |
 | `Escape` | Cancel repeat mode and stop running script (when active) |

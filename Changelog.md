@@ -6,6 +6,7 @@ For the full changelog see [docs/changelog.md](https://github.com/KaiUR/CatiaMen
 
 | Version | Highlights |
 |---------|-----------|
+| v2.5.1 | Quick Bar show/hide hotkey — system-wide `RegisterHotKey` (default `Ctrl+Alt+Q`) toggles the Quick Launch Bar from any application; routes through `IDM_QBAR_TOGGLE` so both menus and the Settings checkbox stay in sync and the state persists; configurable modifiers (Ctrl/Alt/Shift/Win) and key (A–Z, 0–9, F1–F12) on the Settings → Quick Bar tab; at least one modifier enforced in the dialog and in `Settings_ClampHotkey`; `MOD_NOREPEAT`; status-bar warning when the combination is already owned by another app |
 | v2.5.0 | Virtual environment management (Create venv / Browse venv... / Use global Python / Delete venv buttons in Settings → General); log window right-click context menu (Copy / Select All / Clear log); Save log... and Clear buttons; log buttons themed to dark/light mode |
 | v2.4.5 | Extra repo sync infinite loop fix: inner loop now advances past the `"type"` value on every path; GitHub API returns `"type"` after `name`/`sha` so the old pointer positions caused the same object to be re-parsed forever |
 | v2.4.4 | Empty folder sync fix: extra repo folders containing no `.py` files are now silently skipped instead of creating empty tabs |
