@@ -85,16 +85,20 @@ docs/        GitHub Pages documentation
 | `window.c` | Window creation, menu, toolbar, layout |
 | `tabs.c` | Custom tab bar, script buttons, filter |
 | `paint.c` | GDI painting, script button rendering, tooltips |
-| `sync.c` | GitHub sync thread, manifest, offline cache |
-| `github.c` | HTTPS requests, JSON parsing, SHA verification |
+| `sync.c` | Sync thread (one Git Trees API request per repo, ETag cache in `trees\`), manifest, offline cache |
+| `github.c` | HTTPS requests (ETag-aware, growable buffer), certificate validation, tree parsing, SHA verification |
 | `runner.c` | Script execution, Python detection |
-| `meta.c` | Script header metadata parsing |
+| `meta.c` | Script header metadata parsing, including the `Change:` history |
 | `settings.c` | Settings load/save, Settings dialog |
 | `sources.c` | Script Sources dialog |
-| `prefs.c` | Favourites, hidden scripts, notes, run counts |
+| `prefs.c` | Favourites, hidden scripts, notes, run counts, new/updated badges |
 | `help.c` | In-app help window |
-| `updater.c` | Update checker and auto-update |
+| `updater.c` | Update checker, auto-update, Authenticode signature check |
 | `quickbar.c` | Floating Quick Launch Bar |
+| `log.c` | Script Output Log window |
+| `palette.c` | Command palette (Ctrl+K) |
+
+The executable links `user32 gdi32 comctl32 comdlg32 wininet shell32 shlwapi uxtheme dwmapi crypt32 wintrust` (`wintrust` for `WinVerifyTrust`). Sources are UTF-8; MSVC-style builds pass `/utf-8`. Keep string literals under 4095 characters — long RTF help topics are split into several arrays joined at runtime.
 
 ## Versioning
 
@@ -196,8 +200,8 @@ Never call Win32 UI functions from a background thread. Use `PostMessage` to mar
 ```c
 PostStatus(L"Sync done.");                              // status bar update
 PostMessage(g.hwnd, WM_SYNC_DONE, (WPARAM)result, 0);  // sync finished
-PostMessage(g.hwnd, WM_SCRIPT_STARTED, 0, 0);           // enables Stop button
-PostMessage(g.hwnd, WM_SCRIPT_STOPPED, 0, 0);           // disables Stop button
+PostMessage(g.hwnd, WM_SCRIPT_STARTED, (WPARAM)run_id, 0);                                 // enables Stop button
+PostMessage(g.hwnd, WM_SCRIPT_STOPPED, (WPARAM)exit_code, RUN_STOP_LPARAM(run_id, by_user)); // disables Stop button
 ```
 
 `WM_STATUS_SET` frees the heap buffer after displaying it. All other custom messages use simple `wParam`/`lParam` values.
@@ -212,25 +216,36 @@ EnterCriticalSection(&g.cs_folders);
 LeaveCriticalSection(&g.cs_folders);
 ```
 
-### Atomic handle ownership (`run_process`)
+### Running-script ownership (`cs_run`)
 
-The running-script process handle is shared between `Runner_Thread` (writer) and `Runner_Stop` / `MainWndProc` (readers). `InterlockedExchangePointer` guarantees exactly one caller owns the handle:
+The running background script is shared between its `Runner_Thread` (the owner), `Runner_Stop` / `Runner_IsRunning` (UI thread), and `Runner_Launch`, which ends the previous run before starting a new one. `g.run_job`, `g.run_proc` and `g.run_stop_requested` are guarded by `g.cs_run`, and one rule makes it safe: **only the owning thread closes its handles, and only after unpublishing them.** A published handle is therefore always open, so Stop can never hit a closed or recycled handle.
 
 ```c
-// Runner_Thread — store a duplicate after CreateProcess:
-DuplicateHandle(..., pi.hProcess, ..., &dup, ...);
-InterlockedExchangePointer((void **)&g.run_process, dup);
+// Runner_Thread — publish after CreateProcess (the process is in a job object):
+EnterCriticalSection(&g.cs_run);
+g.run_job = job;  g.run_proc = pi.hProcess;  g.run_stop_requested = false;
+LeaveCriticalSection(&g.cs_run);
 
-// Runner_Stop — atomically claim it:
-HANDLE h = (HANDLE)InterlockedExchangePointer((void **)&g.run_process, NULL);
-if (h) { TerminateProcess(h, 1); CloseHandle(h); }
+// Runner_Stop — end the whole job; the owner still closes the handles:
+EnterCriticalSection(&g.cs_run);
+if (g.run_proc && !g.run_stop_requested) {
+    if (!g.run_job || !TerminateJobObject(g.run_job, 1)) TerminateProcess(g.run_proc, 1);
+    g.run_stop_requested = true;
+}
+LeaveCriticalSection(&g.cs_run);
 
-// Runner_Thread cleanup — take back if Stop hasn't claimed it:
-HANDLE old = (HANDLE)InterlockedExchangePointer((void **)&g.run_process, NULL);
-if (old) CloseHandle(old);  // normal completion path
+// Runner_Thread — after the process exits, unpublish only if still ours:
+EnterCriticalSection(&g.cs_run);
+if (g.run_proc == pi.hProcess) { by_user = g.run_stop_requested; g.run_job = g.run_proc = NULL; }
+LeaveCriticalSection(&g.cs_run);
+CloseHandle(pi.hProcess);  // safe: no longer published
 ```
 
-This pattern prevents double-close and double-terminate regardless of which side wins the race.
+Comparing handle values is safe because the owner's handle is still open, so no other open handle can have the same value.
+
+**Run ids:** each launch increments `g.run_seq` (UI thread only). `WM_SCRIPT_STARTED` carries the id in `wParam`; `WM_SCRIPT_STOPPED` carries it in `lParam` with the stopped-by-user flag (`RUN_STOP_LPARAM`). Starting another script makes `Runner_Launch` end the old run (waiting up to 5 s), clear the running state and increment `g.run_seq`, so the old run's late `WM_SCRIPT_STOPPED` is recognised as stale — it only appends `--- Stopped: another script was started. ---` to the log.
+
+**Job object:** background runs are created suspended, assigned to a job object, then resumed, so `TerminateJobObject` ends every process the script started. No kill-on-close limit, so processes left running on a normal exit survive. If assignment fails, Stop ends `python.exe` alone. There is no wait timeout.
 
 ---
 
@@ -246,9 +261,9 @@ State is stored in `AppState g` (see `main.h`):
 
 **Double-click sequence:** `WM_LBUTTONDOWN` → `WM_LBUTTONUP` (first click, runs script) → `WM_LBUTTONDBLCLK` (sets repeat state) → `WM_LBUTTONUP` (suppressed via `suppress_lbuttonup`).
 
-**Repeat trigger:** `WM_SCRIPT_STOPPED` in `MainWndProc` checks `g.repeat_mode` and calls `Runner_Run(g.repeat_fi, g.repeat_si)`.
+**Repeat trigger:** `WM_SCRIPT_STOPPED` in `MainWndProc` checks `g.repeat_mode` and calls `Runner_Run(g.repeat_fi, g.repeat_si)` — not when the run was stopped by the user or the message belongs to a replaced run.
 
-**Cancellation:** Escape (`WM_KEYDOWN`) in both `MainWndProc` and `QuickBarProc` clears `g.repeat_mode` and calls `Runner_Stop()` to terminate any running script. Single-click same script (`Handle_Command`), single-click different script, or **■ Stop** all clear `g.repeat_mode` before any run is triggered.
+**Cancellation:** Escape (`WM_KEYDOWN`) in both `MainWndProc` and `QuickBarProc` clears `g.repeat_mode` and calls `Runner_Stop()` to terminate any running script. Single-click same script (`Handle_Command`), single-click different script, or **■ Stop** all clear `g.repeat_mode` before any run is triggered. `Runner_Launch` also calls `Repeat_Stop()` whenever a different script is launched from any path (Quick Bar, Run with Arguments).
 
 **Quick Bar:** `CS_DBLCLKS` is set on the bar's window class so it receives `WM_LBUTTONDBLCLK`. `QuickBarProc` mirrors the main-window logic using `QB_GetFav` to resolve the hit index to `fi/si`.
 

@@ -34,6 +34,9 @@ Every script must include a structured metadata header that the app reads to dis
     Date:           DD.MM.YY
     Description:    Full description of what the script does.
                     Continuation lines must be indented.
+    Args:           tolerance:float=0.01 "Merge tolerance in mm"
+                    mode:[fast|full]=fast "Search mode"
+                    overwrite:bool=false "Overwrite existing results"
     dependencies = [
                     "pycatia",
                     ]
@@ -42,7 +45,9 @@ Every script must include a structured metadata header that the app reads to dis
                     Catia V5 running with an open part document.
     -----------------------------------------------------------------------------------------------------------------------
 
-    Change:
+    Change:         20.05.26 1.1: First change, one entry per version.
+                    03.06.26 1.2: Newest change last. Long entries may wrap
+                    onto indented continuation lines.
 
     -----------------------------------------------------------------------------------------------------------------------
 '''
@@ -53,9 +58,10 @@ Every script must include a structured metadata header that the app reads to dis
 - Must be inside a triple-quoted string at the top of the file
 - **Purpose** — one line only; shown as subtitle on the script button
 - **Description** — full detail; continuation lines must be indented
-- **dependencies** — list all pip packages required
+- **Args** — optional. One parameter per line: `name:type=default "help text"`. Types are `str` (the default), `int`, `float`, `bool`, or a list of choices `[a|b|c]`; the default and the quoted help text are optional. **Run with Arguments** shows a form with one field per parameter and passes them as `--name value` (a ticked `bool` passes `--name`), so read them with `argparse`
+- **dependencies** — list every pip package required. The pip requirement strings listed in quotes (`"pycatia"`, `"pywin32>=306"`) are checked against the Python interpreter before the script runs; missing packages can be installed from the prompt
 - **requirements** — describes the CATIA state needed to run the script
-- **Change** — required change log; add one entry per version bump with the date and a short description of what changed
+- **Change** — required change log in the block after the header's closing separator; add one entry per version bump, starting with the `DD.MM.YY` date (then the version and a short description). A line that does not start with a date continues the previous entry. List entries **oldest first**: the app shows the **last** entry in the tooltip as the script's latest change (next to the blue *updated* dot) and all entries under **Changes** in Script Details
 
 ## Naming
 
@@ -64,6 +70,8 @@ Use `Snake_Case_Descriptive_Name.py`. The app converts underscores to spaces aut
 ## Dependencies
 
 Add any pip packages your script requires to `setup/requirements.txt` in your repository. The app's **↓ Deps** button installs them automatically.
+
+Also list them in the header's `dependencies = [...]` block (pip requirement strings, with version limits if needed). The app checks them against the user's Python before each run and offers to install anything missing, so a script never fails with an `ImportError` at the first `import`.
 
 ## Persistent Data
 

@@ -14,6 +14,17 @@
 3. Place it anywhere you like — no installer required
 4. Double-click to run
 
+## Portable Mode
+
+To run the app from a USB stick or another folder without using `%APPDATA%`, create an empty file named `settings.ini` **next to `CatiaMenuWin32.exe`**. When that file exists the app keeps everything in the exe's folder — settings, `prefs.ini`, the manifest, the `scripts\` cache, the `trees\` listing cache and an optional `venv\`.
+
+- Paths inside that folder (the Python interpreter of a venv created there, the script cache) are saved **relative** to it, so the folder keeps working when it is moved or the drive letter changes.
+- **Start with Windows** is unavailable in portable mode and the app never touches the Windows registry — so it cannot remove the autorun entry of an installed copy on the same machine.
+- **Help → About** shows *(portable)* after the version number.
+- Only one copy of the app runs at a time; close any installed copy before starting the portable one.
+
+> **Tip:** an exported settings file only switches a copy to portable mode if it is saved as `settings.ini` in the same folder as the exe — keep exports under a different name or in another folder.
+
 ## First Launch
 
 On first launch the app will:
@@ -84,4 +95,4 @@ These can all be changed in [Settings](Settings).
 
 1. Close the app
 2. Delete `CatiaMenuWin32.exe`
-3. Optionally delete `%APPDATA%\CatiaMenuWin32\` to remove all cached scripts and settings
+3. Optionally delete `%APPDATA%\CatiaMenuWin32\` to remove all cached scripts and settings (in [portable mode](#portable-mode) everything is in the exe's folder instead — delete the folder)

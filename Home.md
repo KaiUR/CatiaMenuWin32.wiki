@@ -19,10 +19,10 @@ Built for CATIA V5 engineers who want to run automation scripts without touching
 | [FAQ](https://kaiur.github.io/CatiaMenuWin32/faq) | Common questions about installation, sync, scripts, and configuration |
 | [Settings](Settings) | All settings explained |
 | [Script Sources](Script-Sources) | Adding extra repos and local folders |
-| [Script Management](Script-Management) | Favourites, search, sort, hide, notes |
+| [Script Management](Script-Management) | Favourites, search, command palette, new/updated badges, sort, hide, notes |
 | [Writing Scripts](Writing-Scripts) | How to write compatible PyCATIA scripts |
 | [Auto Update](Auto-Update) | How the auto-update system works |
-| [Security](Security) | Certificate validation and SHA verification |
+| [Security](Security) | Certificate validation, SHA verification and signed updates |
 | [Developer Guide](Developer-Guide) | Building from source |
 | [Changelog](Changelog) | Release history |
 | [Report a Bug](https://github.com/KaiUR/CatiaMenuWin32/issues/new?template=bug_report.md) | Submit a bug report |
